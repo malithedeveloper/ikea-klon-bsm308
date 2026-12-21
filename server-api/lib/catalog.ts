@@ -9,6 +9,7 @@ const MAX_PAGE_SIZE = 100
 export type RawQuery = Record<string, unknown>
 
 export interface CatalogQuery {
+  ids: number[] | null
   category: string
   color: string
   minPrice: number | null
@@ -60,6 +61,16 @@ export function readLimit(query: RawQuery, fallback: number): number {
   return Math.min(readPositiveInteger(query, 'limit', fallback), MAX_PAGE_SIZE)
 }
 
+// ids=101,205 biciminde gelir. Bos deger "hicbiri" demektir, parametre yoksa filtre uygulanmaz.
+function readIds(query: RawQuery): number[] | null {
+  if (typeof query.ids !== 'string') return null
+  const ids = query.ids.split(',').filter(Boolean).map(Number)
+  if (ids.some((id) => !Number.isInteger(id))) {
+    throw new ApiError('BAD_REQUEST', '"ids" virgülle ayrılmış ürün numaraları olmalıdır.')
+  }
+  return ids
+}
+
 function readSort(query: RawQuery): SortOption {
   const text = readText(query, 'sort')
   if (!text) return 'featured'
@@ -75,6 +86,7 @@ export function parseCatalogQuery(query: RawQuery): CatalogQuery {
     throw new ApiError('BAD_REQUEST', 'En düşük fiyat, en yüksek fiyattan büyük olamaz.')
   }
   return {
+    ids: readIds(query),
     category: readText(query, 'category'),
     color: readText(query, 'color'),
     minPrice,
@@ -93,6 +105,7 @@ export const isDiscounted = (product: Product): boolean =>
   product.originalPrice !== null && product.originalPrice > product.price
 
 function matches(product: Product, query: CatalogQuery): boolean {
+  if (query.ids && !query.ids.includes(product.id)) return false
   if (query.minPrice !== null && product.price < query.minPrice) return false
   if (query.maxPrice !== null && product.price > query.maxPrice) return false
   if (query.inStock && product.stock <= 0) return false

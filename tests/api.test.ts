@@ -59,7 +59,7 @@ describe('GET uçları', () => {
     }
   )
 
-  it.each(['?sort=rastgele', '?page=0', '?pageSize=abc', '?minPrice=-5', '?minPrice=500&maxPrice=100'])(
+  it.each(['?sort=rastgele', '?page=0', '?pageSize=abc', '?minPrice=-5', '?minPrice=500&maxPrice=100', '?ids=abc'])(
     'geçersiz parametre 400 döner: %s',
     async (query) => {
       const { status, body } = await get(`/products${query}`)
@@ -87,6 +87,13 @@ describe('filtre, sıralama ve sayfalama', () => {
     }
     expect(ids).toHaveLength(products.length)
     expect(new Set(ids).size).toBe(products.length)
+  })
+
+  it('ids yalnızca istenen ürünleri döndürür', async () => {
+    const some = await get('/products?ids=101,205')
+    expect(some.body.data.items.map((item: { id: number }) => item.id).sort()).toEqual([101, 205])
+    const none = await get('/products?ids=')
+    expect(none.body.data.items).toEqual([])
   })
 
   it('renk seçilince diğer renk seçeneklerini korur', async () => {
