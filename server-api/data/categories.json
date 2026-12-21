@@ -70,5 +70,23 @@
     "description": "Mat taş seramik yemek takımları, kahve kupaları, döküm tencere ve tavalar ile günlük mutfak hazırlığını kolaylaştıran gereçler.",
     "image": "/images/catalog/kitchen-13.jpg",
     "bannerImage": "/images/catalog/kitchen-04.jpg"
+  },
+  {
+    "id": 9,
+    "slug": "calisma-alani",
+    "name": "Çalışma Alanı",
+    "shortTitle": "Çalışma Masası ve Sandalyeleri",
+    "description": "Evden çalışma ve ders için çalışma masaları, ergonomik sandalyeler ve masa lambaları. Uzun saatler rahat oturum ve düzenli bir masa için birlikte kullanılabilir.",
+    "image": "/images/catalog/table-12.jpg",
+    "bannerImage": "/images/catalog/table-04.jpg"
+  },
+  {
+    "id": 10,
+    "slug": "yilbasi",
+    "name": "Yılbaşı",
+    "shortTitle": "Çam Ağacı ve Yılbaşı Süsleri",
+    "description": "Farklı boylarda yapay çam ağaçları, ağaç süsleri ve hazır yılbaşı setleri. Yeni yıl hazırlığını tek yerden tamamlayın.",
+    "image": "/ikea-assets/home/yilbasi-main-210.jpg",
+    "bannerImage": "/ikea-assets/home/hero-yilbasi.jpg"
   }
 ]
