@@ -4,5 +4,5 @@ definePageMeta({ layout: 'account', middleware: 'auth' })
 </script>
 
 <template>
-  <NuxtPage />
+  <div><NuxtPage /></div>
 </template>
