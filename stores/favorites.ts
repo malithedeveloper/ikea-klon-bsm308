@@ -1,75 +1,64 @@
-import { computed, ref, watch } from 'vue'
-import { defineStore } from 'pinia'
-import type { Product } from '~/types'
+import { doc, getDoc, setDoc } from 'firebase/firestore/lite'
 
-const STORAGE_KEY = 'ikea-bsm308-favorites-v1'
+const STORAGE_KEY = 'ikea-bsm308-favorites-v2'
 
+// Yalnizca urun numaralari saklanir; ad, fiyat ve stok her zaman Express API'den guncel gelir.
 export const useFavoritesStore = defineStore('favorites', () => {
-  const items = ref<Product[]>([])
-  const hydrated = ref(false)
+  const toast = useToast()
+  const ids = ref<number[]>([])
+  const accountId = ref<string | null>(null)
+  let writeQueue: Promise<void> = Promise.resolve()
 
-  const hydrate = () => {
-    if (!import.meta.client || hydrated.value) return
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw) {
-        const parsed = JSON.parse(raw)
-        if (Array.isArray(parsed)) {
-          items.value = parsed
-        }
-      }
-    } catch {
-      items.value = []
+  const count = computed(() => ids.value.length)
+  const isFavorite = (productId: number): boolean => ids.value.includes(productId)
+
+  const persist = () => {
+    const productIds = [...ids.value]
+    const owner = accountId.value
+    if (!owner) {
+      writeStorage(STORAGE_KEY, productIds)
+      return
     }
-    hydrated.value = true
+    const { db } = useFirebase()
+    writeQueue = writeQueue
+      .then(() => setDoc(doc(db, 'favorites', owner), { productIds, updatedAt: new Date().toISOString() }))
+      .catch((error: unknown) => toast.error(`Favoriler kaydedilemedi: ${toFirebaseMessage(error)}`))
   }
 
-  watch(
-    items,
-    (nextItems) => {
-      if (!import.meta.client || !hydrated.value) return
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextItems))
-      } catch {
-        // Depolama sinirina ulasildiginda yalnizca oturum icinde tutulur.
-      }
-    },
-    { deep: true }
-  )
-
-  const count = computed(() => items.value.length)
-  const favoriteIds = computed(() => new Set(items.value.map((item) => item.id)))
-
-  const isFavorite = (productId: number): boolean => {
-    return favoriteIds.value.has(productId)
+  const hydrateGuest = () => {
+    const saved = readStorage(STORAGE_KEY)
+    if (Array.isArray(saved)) ids.value = saved.filter((id): id is number => Number.isInteger(id))
   }
 
-  const toggleFavorite = (product: Product): boolean => {
-    if (isFavorite(product.id)) {
-      items.value = items.value.filter((item) => item.id !== product.id)
-      return false
+  const connectAccount = async (uid: string) => {
+    const snapshot = await getDoc(doc(useFirebase().db, 'favorites', uid))
+    const stored = (snapshot.data()?.productIds ?? []) as number[]
+    const guest = ids.value
+    ids.value = [...new Set([...guest, ...stored])]
+    accountId.value = uid
+    if (guest.length > 0) {
+      persist()
+      writeStorage(STORAGE_KEY, [])
     }
-    items.value.unshift(product)
-    return true
   }
 
-  const removeFavorite = (productId: number) => {
-    items.value = items.value.filter((item) => item.id !== productId)
+  const disconnectAccount = () => {
+    if (!accountId.value) return
+    accountId.value = null
+    ids.value = []
   }
 
-  const clearFavorites = () => {
-    items.value = []
+  const toggle = (productId: number) => {
+    ids.value = isFavorite(productId)
+      ? ids.value.filter((id) => id !== productId)
+      : [productId, ...ids.value]
+    persist()
   }
 
-  return {
-    items,
-    hydrated,
-    count,
-    favoriteIds,
-    hydrate,
-    isFavorite,
-    toggleFavorite,
-    removeFavorite,
-    clearFavorites
+  const clear = () => {
+    ids.value = []
+    persist()
   }
+
+  return { ids, count, isFavorite, hydrateGuest, connectAccount, disconnectAccount, toggle, clear }
 })

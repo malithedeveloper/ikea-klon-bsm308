@@ -1,98 +1,75 @@
-import { computed, ref, watch } from 'vue'
-import { defineStore } from 'pinia'
+import { doc, getDoc, setDoc } from 'firebase/firestore/lite'
 import type { CartItem, Product } from '~/types'
 
 const STORAGE_KEY = 'ikea-bsm308-cart-v1'
-const FREE_SHIPPING_THRESHOLD = 5000
-const STANDARD_SHIPPING_FEE = 149
 
+// Pinia arayuzun anlik durumunu tutar. Kalici kopya misafirde localStorage'da, uyede Firestore'dadir.
 export const useCartStore = defineStore('cart', () => {
+  const toast = useToast()
   const items = ref<CartItem[]>([])
-  const hydrated = ref(false)
-  const notice = ref<string>('')
-  let noticeTimer: ReturnType<typeof setTimeout> | null = null
+  const accountId = ref<string | null>(null)
+  let writeQueue: Promise<void> = Promise.resolve()
 
-  const showNotice = (message: string) => {
-    notice.value = message
-    if (noticeTimer) clearTimeout(noticeTimer)
-    noticeTimer = setTimeout(() => {
-      notice.value = ''
-    }, 3200)
-  }
-
-  // SSR hidrasyon uyumsuzlugunu onlemek icin localStorage yalnizca istemcide okunur.
-  const hydrate = () => {
-    if (!import.meta.client || hydrated.value) return
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw) {
-        const parsed = JSON.parse(raw)
-        if (Array.isArray(parsed)) {
-          items.value = parsed
-        }
-      }
-    } catch {
-      items.value = []
-    }
-    hydrated.value = true
-  }
-
-  watch(
-    items,
-    (nextItems) => {
-      if (!import.meta.client || !hydrated.value) return
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextItems))
-      } catch {
-        // Depolama kotasi doluysa sessizce bellekte devam eder.
-      }
-    },
-    { deep: true }
-  )
-
-  const totalItems = computed(() =>
-    items.value.reduce((sum, item) => sum + item.quantity, 0)
-  )
-
-  const subtotal = computed(() =>
-    items.value.reduce((sum, item) => sum + item.price * item.quantity, 0)
-  )
-
+  const totals = computed(() => calculateTotals(items.value))
+  const totalItems = computed(() => totals.value.itemCount)
+  const isEmpty = computed(() => items.value.length === 0)
   const totalSavings = computed(() =>
-    items.value.reduce((sum, item) => {
-      if (!item.originalPrice || item.originalPrice <= item.price) return sum
-      return sum + (item.originalPrice - item.price) * item.quantity
-    }, 0)
+    items.value.reduce(
+      (sum, item) => sum + Math.max(0, (item.originalPrice ?? item.price) - item.price) * item.quantity,
+      0
+    )
   )
+  const remainingForFreeShipping = computed(() => Math.max(0, FREE_SHIPPING_THRESHOLD - totals.value.subtotal))
 
-  const shippingFee = computed(() => {
-    if (items.value.length === 0) return 0
-    return subtotal.value >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE
-  })
-
-  const remainingForFreeShipping = computed(() => {
-    if (subtotal.value >= FREE_SHIPPING_THRESHOLD) return 0
-    return FREE_SHIPPING_THRESHOLD - subtotal.value
-  })
-
-  const grandTotal = computed(() => subtotal.value + shippingFee.value)
-
-  const addItem = (product: Product, quantity = 1, selectedColor?: string) => {
-    if (product.stock <= 0) {
-      showNotice(`${product.series} şu anda stokta bulunmuyor.`)
+  const persist = () => {
+    const snapshot = items.value.map((item) => ({ ...item }))
+    const owner = accountId.value
+    if (!owner) {
+      writeStorage(STORAGE_KEY, snapshot)
       return
     }
-    const colorName = selectedColor || product.colors[0]?.name || 'Standart'
-    const existing = items.value.find(
-      (entry) => entry.productId === product.id && entry.selectedColor === colorName
-    )
+    // Yazmalar siraya girer; hizli tiklamada eski istek yenisinin ustune yazamaz.
+    const { db } = useFirebase()
+    writeQueue = writeQueue
+      .then(() => setDoc(doc(db, 'carts', owner), { items: snapshot, updatedAt: new Date().toISOString() }))
+      .catch((error: unknown) => toast.error(`Sepet kaydedilemedi: ${toFirebaseMessage(error)}`))
+  }
 
+  const hydrateGuest = () => {
+    const saved = readStorage(STORAGE_KEY)
+    if (Array.isArray(saved)) items.value = saved as CartItem[]
+  }
+
+  const connectAccount = async (uid: string) => {
+    const snapshot = await getDoc(doc(useFirebase().db, 'carts', uid))
+    const stored = (snapshot.data()?.items ?? []) as CartItem[]
+    const guest = items.value
+    items.value = mergeCarts(stored, guest)
+    accountId.value = uid
+    if (guest.length > 0) {
+      persist()
+      writeStorage(STORAGE_KEY, [])
+    }
+  }
+
+  const disconnectAccount = () => {
+    if (!accountId.value) return
+    accountId.value = null
+    items.value = []
+  }
+
+  const addItem = (product: Product, quantity = 1, color = product.colors[0]?.name ?? 'Standart'): boolean => {
+    if (product.stock <= 0) {
+      toast.error(`${product.series} şu anda stokta yok.`)
+      return false
+    }
+    const line = { productId: product.id, selectedColor: color }
+    const existing = items.value.find((item) => isSameLine(item, line))
     if (existing) {
-      const nextQty = Math.min(existing.quantity + quantity, product.stock)
-      existing.quantity = nextQty
+      existing.quantity = Math.min(existing.quantity + quantity, product.stock)
     } else {
       items.value.push({
-        productId: product.id,
+        ...line,
         slug: product.slug,
         series: product.series,
         name: product.name,
@@ -100,65 +77,34 @@ export const useCartStore = defineStore('cart', () => {
         price: product.price,
         originalPrice: product.originalPrice,
         image: product.images[0] ?? '',
-        selectedColor: colorName,
         quantity: Math.min(Math.max(1, quantity), product.stock),
         stock: product.stock
       })
     }
-    showNotice(`${product.series} (${colorName}) sepete eklendi.`)
+    persist()
+    toast.success(`${product.series} (${color}) sepete eklendi.`, { linkLabel: 'Sepete git', linkTo: '/sepet' })
+    return true
   }
 
-  const updateQuantity = (productId: number, selectedColor: string, quantity: number) => {
-    const target = items.value.find(
-      (entry) => entry.productId === productId && entry.selectedColor === selectedColor
-    )
+  const removeItem = (line: CartItem) => {
+    items.value = items.value.filter((item) => !isSameLine(item, line))
+    persist()
+  }
+
+  const updateQuantity = (line: CartItem, quantity: number) => {
+    const target = items.value.find((item) => isSameLine(item, line))
     if (!target) return
-    if (quantity <= 0) {
-      removeItem(productId, selectedColor)
-      return
-    }
-    target.quantity = Math.min(quantity, target.stock)
+    target.quantity = Math.min(Math.max(1, quantity), target.stock)
+    persist()
   }
 
-  const removeItem = (productId: number, selectedColor: string) => {
-    const removed = items.value.find(
-      (entry) => entry.productId === productId && entry.selectedColor === selectedColor
-    )
-    items.value = items.value.filter(
-      (entry) => !(entry.productId === productId && entry.selectedColor === selectedColor)
-    )
-    if (removed) {
-      showNotice(`${removed.series} sepetten çıkarıldı.`)
-    }
-  }
-
-  const clearCart = (silent = false) => {
+  const clear = () => {
     items.value = []
-    if (!silent) {
-      showNotice('Alışveriş sepetiniz temizlendi.')
-    }
-  }
-
-  const dismissNotice = () => {
-    notice.value = ''
+    persist()
   }
 
   return {
-    items,
-    hydrated,
-    notice,
-    totalItems,
-    subtotal,
-    totalSavings,
-    shippingFee,
-    remainingForFreeShipping,
-    grandTotal,
-    freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
-    hydrate,
-    addItem,
-    updateQuantity,
-    removeItem,
-    clearCart,
-    dismissNotice
+    items, totals, totalItems, isEmpty, totalSavings, remainingForFreeShipping,
+    hydrateGuest, connectAccount, disconnectAccount, addItem, removeItem, updateQuantity, clear
   }
 })
