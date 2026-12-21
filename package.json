@@ -10,8 +10,8 @@
     "build": "tsx scripts/with-api.ts nuxt build",
     "generate": "tsx scripts/with-api.ts nuxt generate",
     "preview": "tsx scripts/with-api.ts nuxt preview",
-    "emulators": "npx -y firebase-tools@latest emulators:start --project demo-ikea-klon",
-    "seed": "tsx scripts/seed-emulator.ts",
+    "emulators": "npx -y firebase-tools@15 emulators:start --project demo-ikea-klon",
+    "seed": "tsx --env-file=.env scripts/seed.ts",
     "test": "vitest run",
     "typecheck": "nuxt typecheck",
     "postinstall": "nuxt prepare"
