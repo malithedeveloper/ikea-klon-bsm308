@@ -2,6 +2,8 @@
 withDefaults(defineProps<{ collapsed?: boolean }>(), { collapsed: false })
 const emit = defineEmits<{ open: [tab: 'urunler' | 'odalar'] }>()
 
+const route = useRoute()
+
 const links = [
   { label: 'İNDİRİM', to: '/urunler?discounted=true', tone: 'sale' },
   { label: 'Kampanyalar', to: '/kampanya', tone: '' },
@@ -23,8 +25,11 @@ const links = [
         :key="link.to"
         :to="link.to"
         class="nav-strip__link"
-        :class="link.tone && `nav-strip__link--${link.tone}`"
-        exact-active-class="nav-strip__link--active"
+        :class="[
+          link.tone && `nav-strip__link--${link.tone}`,
+          // Router sorguyu yok sayar; ?discounted ve ?new sekmeleri ancak tam adresle ayrilir.
+          { 'nav-strip__link--active': route.fullPath === link.to }
+        ]"
       >
         {{ link.label }}
       </NuxtLink>
