@@ -1,0 +1,7 @@
+[
+  { "id": 1, "slot": "main", "title": "Hediye çeki fırsatı", "image": "/ikea-assets/home/hero-hediye-ceki.jpg", "alt": "HEDİYE ÇEKİ FIRSATI! Belirli tutar üzeri alışverişe hediye çeki", "to": "/kampanya/yilbasi-hazirliklari" },
+  { "id": 2, "slot": "side", "title": "BESTÅ %20 indirim", "image": "/ikea-assets/home/hero-besta.jpg", "alt": "BESTÅ TV üniteleri ve dolaplarda %20 indirim", "to": "/kampanya/besta-indirimi" },
+  { "id": 3, "slot": "side", "title": "IKEA Aile fiyatı", "image": "/ikea-assets/home/hero-ikea-aile.jpg", "alt": "IKEA Aile üyelerine özel fiyatlar", "to": "/kampanya/ikea-aile-fiyatlari" },
+  { "id": 4, "slot": "bottom", "title": "Yılbaşı", "image": "/ikea-assets/home/hero-yilbasi.jpg", "alt": "Yılbaşı hazırlıkları için ağaç ve süsler", "to": "/kategori/yilbasi" },
+  { "id": 5, "slot": "bottom", "title": "İsveç gıda", "image": "/ikea-assets/home/hero-isvec-gida.jpg", "alt": "İsveç gıda ürünleri tanıtımı", "to": "/kategori/mutfak-urunleri" }
+]

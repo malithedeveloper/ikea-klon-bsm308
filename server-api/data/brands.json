@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "slug": "billy",
+    "name": "BILLY",
+    "description": "Kitaplık denince akla gelen seri. Yükseklik ve genişlik seçenekleriyle duvarınıza göre büyür.",
+    "image": "/ikea-assets/home/series-billy.jpg"
+  },
+  {
+    "id": 2,
+    "slug": "besta",
+    "name": "BESTÅ",
+    "description": "TV ünitesi, vitrin ve konsol dolapları tek sistemde birleştiren depolama serisi.",
+    "image": "/ikea-assets/home/series-besta.jpg"
+  },
+  {
+    "id": 3,
+    "slug": "kallax",
+    "name": "KALLAX",
+    "description": "Kare bölmeli raf üniteleri. Duvara yaslanır ya da odayı böler.",
+    "image": "/ikea-assets/home/series-kallax.jpg"
+  },
+  {
+    "id": 4,
+    "slug": "pax",
+    "name": "PAX",
+    "description": "İç düzenini kendiniz kurduğunuz gardırop sistemi.",
+    "image": "/ikea-assets/home/series-pax.jpg"
+  },
+  {
+    "id": 5,
+    "slug": "malm",
+    "name": "MALM",
+    "description": "Sade çizgili karyola ve şifonyer serisi.",
+    "image": "/images/catalog/bed-01.jpg"
+  },
+  {
+    "id": 6,
+    "slug": "hemnes",
+    "name": "HEMNES",
+    "description": "Masif ahşap görünümlü, klasik çizgili yatak odası ve salon mobilyaları.",
+    "image": "/images/catalog/table-08.jpg"
+  },
+  {
+    "id": 7,
+    "slug": "ektorp",
+    "name": "EKTORP",
+    "description": "Yıkanabilir kılıflı, geniş oturumlu koltuk ailesi.",
+    "image": "/images/catalog/sofa-01.jpg"
+  },
+  {
+    "id": 8,
+    "slug": "poang",
+    "name": "POÄNG",
+    "description": "Esneyen huş gövdesiyle tanınan dinlenme koltuğu serisi.",
+    "image": "/images/catalog/chair-07.jpg"
+  },
+  {
+    "id": 9,
+    "slug": "lack",
+    "name": "LACK",
+    "description": "Hafif ve uygun fiyatlı sehpa serisi.",
+    "image": "/images/catalog/sofa-08.jpg"
+  },
+  {
+    "id": 10,
+    "slug": "hektar",
+    "name": "HEKTAR",
+    "description": "Fabrika lambalarından esinlenen metal aydınlatma serisi.",
+    "image": "/images/catalog/lamp-01.jpg"
+  },
+  {
+    "id": 11,
+    "slug": "ribba",
+    "name": "RIBBA",
+    "description": "Fotoğraf ve posterler için derin çerçeveler.",
+    "image": "/images/catalog/decor-01.jpg"
+  },
+  {
+    "id": 12,
+    "slug": "ikea-365",
+    "name": "IKEA 365+",
+    "description": "Her gün kullanılan sofra ve mutfak ürünleri.",
+    "image": "/images/catalog/kitchen-02.jpg"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  { "id": 1, "topic": "Sipariş", "question": "Nasıl sipariş verebilirim?", "answer": "Ürünü sepete ekleyin, üye girişi yapın ve adres, teslimat, ödeme adımlarını tamamlayın. Ödeme adımı simülasyondur, gerçek tahsilat yapılmaz." },
+  { "id": 2, "topic": "Sipariş", "question": "Siparişimi nereden takip ederim?", "answer": "Hesabım bölümündeki Siparişlerim sayfasında tüm siparişlerinizi ve ayrıntılarını görebilirsiniz." },
+  { "id": 3, "topic": "Teslimat", "question": "Teslimat ücreti ne kadar?", "answer": "5.000₺ ve üzeri siparişlerde standart teslimat ücretsizdir. Altındaki tutarlarda 149₺ uygulanır. Hızlı teslimat 299₺ tutarındadır." },
+  { "id": 4, "topic": "Teslimat", "question": "Ürünü mağazadan teslim alabilir miyim?", "answer": "Evet. Ödeme sırasında Mağazadan Teslim Al seçeneğini işaretleyin, bu seçenek ücretsizdir." },
+  { "id": 5, "topic": "İade", "question": "Ürünü iade edebilir miyim?", "answer": "İade koşulları İade ve Değişim sayfasında açıklanır. Bu site bir ders projesi olduğu için gerçek iade işlemi yoktur." },
+  { "id": 6, "topic": "Üyelik", "question": "Üyelik zorunlu mu?", "answer": "Ürünleri gezmek, sepete ve favorilere eklemek için gerekmez. Sipariş vermek ve yorum yazmak için üye girişi gerekir." },
+  { "id": 7, "topic": "Üyelik", "question": "Şifremi unuttum, ne yapmalıyım?", "answer": "Giriş sayfasındaki Şifremi Unuttum bağlantısından e-posta adresinizi girin. Sıfırlama bağlantısı Firebase tarafından gönderilir." }
+]

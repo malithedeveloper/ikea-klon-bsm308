@@ -1,0 +1,8 @@
+[
+  { "id": 1, "slug": "istanbul-umraniye", "name": "Ümraniye Mağazası", "city": "İstanbul", "district": "Ümraniye", "hours": "Her gün 10.00 - 22.00", "services": ["Restoran", "Tıkla Al", "Mutfak planlama", "Otopark"], "description": "Showroom, self servis alanı ve teslimat noktası." },
+  { "id": 2, "slug": "istanbul-bayrampasa", "name": "Bayrampaşa Mağazası", "city": "İstanbul", "district": "Bayrampaşa", "hours": "Her gün 10.00 - 22.00", "services": ["Restoran", "Tıkla Al", "Otopark"], "description": "Avrupa yakasında showroom ve sipariş teslim noktası." },
+  { "id": 3, "slug": "ankara-mamak", "name": "Ankara Mağazası", "city": "Ankara", "district": "Mamak", "hours": "Her gün 10.00 - 22.00", "services": ["Restoran", "Tıkla Al", "Mutfak planlama"], "description": "Showroom ve stok teslim alanı." },
+  { "id": 4, "slug": "izmir-bornova", "name": "İzmir Mağazası", "city": "İzmir", "district": "Bornova", "hours": "Her gün 10.00 - 22.00", "services": ["Restoran", "Tıkla Al", "Otopark"], "description": "Ege bölgesi showroom ve teslimat noktası." },
+  { "id": 5, "slug": "bursa-osmangazi", "name": "Bursa Mağazası", "city": "Bursa", "district": "Osmangazi", "hours": "Her gün 10.00 - 21.30", "services": ["Tıkla Al", "Otopark"], "description": "Showroom ve sipariş teslimi." },
+  { "id": 6, "slug": "antalya-kepez", "name": "Antalya Mağazası", "city": "Antalya", "district": "Kepez", "hours": "Her gün 10.00 - 22.00", "services": ["Restoran", "Tıkla Al"], "description": "Showroom ve Tıkla Al hizmeti." }
+]
