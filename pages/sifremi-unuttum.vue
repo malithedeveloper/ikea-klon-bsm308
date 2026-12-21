@@ -2,7 +2,7 @@
 import { email } from '~/utils/validators'
 
 definePageMeta({ layout: 'auth', middleware: 'guest' })
-useHead({ title: 'Şifremi Unuttum' })
+usePageSeo({ title: 'Şifremi Unuttum', description: 'Hesabınızın şifresini e-posta ile sıfırlayın.' })
 
 const auth = useAuthStore()
 const form = reactive({ email: '' })

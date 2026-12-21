@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'auth', middleware: 'guest' })
-useHead({ title: 'Üye Ol' })
+usePageSeo({ title: 'Üye Ol', description: 'Ücretsiz üye olun; sepetiniz ve siparişleriniz her cihazda sizinle olsun.' })
 
 const route = useRoute()
 const enter = () => navigateTo(safeRedirect(route.query.redirect, '/hesabim'))

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'auth', middleware: 'guest' })
-useHead({ title: 'Üye Girişi' })
+usePageSeo({ title: 'Üye Girişi', description: 'IKEA Aile hesabınıza giriş yapın.' })
 
 const route = useRoute()
 const enter = () => navigateTo(safeRedirect(route.query.redirect, '/hesabim'))
