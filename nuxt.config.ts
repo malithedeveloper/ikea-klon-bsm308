@@ -56,7 +56,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'tr' },
-      titleTemplate: (title) => (title ? `${title} | IKEA Türkiye Klon` : 'IKEA Türkiye Klon'),
+      titleTemplate: '%s | IKEA Türkiye Klon',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' }

@@ -1,21 +1,20 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+const catalog = useCatalogStore()
+const session = useSession()
 
-const cartStore = useCartStore()
-const favoritesStore = useFavoritesStore()
-const uiStore = useUiStore()
-const authStore = useAuthStore()
+await callOnce('catalog', () => catalog.load())
 
-onMounted(() => {
-  cartStore.hydrate()
-  favoritesStore.hydrate()
-  uiStore.hydrate()
-  authStore.hydrate()
+onMounted(async () => {
+  await session.start()
+  // API build veya SSR sirasinda kapaliysa menuler bos kalir; tarayicida bir kez daha denenir.
+  await catalog.load()
 })
 </script>
 
 <template>
   <NuxtLayout>
-    <NuxtPage />
+    <NuxtPage :transition="{ name: 'page', mode: 'out-in' }" />
   </NuxtLayout>
+  <NuxtLoadingIndicator color="#0058a3" />
+  <AppOverlays />
 </template>
