@@ -23,7 +23,7 @@ const inSlot = (slot: BannerSlot) => props.banners.filter((banner) => banner.slo
             class="hero-banner"
             :class="index === 0 ? 'hero-banner--tall' : 'hero-banner--square'"
           >
-            <img :src="banner.image" :alt="banner.alt" class="hero-banner__img" width="833" height="833">
+            <img :src="banner.image" :alt="banner.alt" class="hero-banner__img" width="833" height="833" loading="lazy">
           </NuxtLink>
         </div>
 
@@ -35,7 +35,7 @@ const inSlot = (slot: BannerSlot) => props.banners.filter((banner) => banner.slo
             class="hero-banner"
             :class="index === 0 ? 'hero-banner--square' : 'hero-banner--tall'"
           >
-            <img :src="banner.image" :alt="banner.alt" class="hero-banner__img" width="833" height="833">
+            <img :src="banner.image" :alt="banner.alt" class="hero-banner__img" width="833" height="833" loading="lazy">
           </NuxtLink>
         </div>
       </div>

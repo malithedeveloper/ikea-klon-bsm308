@@ -23,6 +23,10 @@ export default defineNuxtConfig({
     }
   },
 
+  // @pinia/nuxt ile Nuxt 3 farkli @nuxt/schema surumleri kurdugu icin nitro alaninin tipi eksik gorunur.
+  // @ts-expect-error Ayar gecerlidir: https://nitro.build/config#compresspublicassets
+  nitro: { compressPublicAssets: true },
+
   routeRules: {
     // SSR: herkese acik, sik degisen katalog sayfalari
     '/': { ssr: true },
