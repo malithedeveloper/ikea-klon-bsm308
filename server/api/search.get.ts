@@ -1,4 +1,4 @@
-import type { SearchApiResponse } from '../../shared/types'
+import type { SearchApiResponse } from '~/types'
 import {
   getAllCategories,
   getAllProducts,

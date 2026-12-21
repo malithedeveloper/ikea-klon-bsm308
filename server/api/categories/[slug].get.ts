@@ -1,4 +1,4 @@
-import type { CategoryDetailApiResponse } from '../../../shared/types'
+import type { CategoryDetailApiResponse } from '~/types'
 import {
   collectColors,
   computePriceRange,

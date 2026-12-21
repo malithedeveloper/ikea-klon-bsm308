@@ -1,6 +1,6 @@
-import categoriesData from '../data/categories.json'
-import productsData from '../data/products.json'
-import type { Category, Product, ProductColor, SortOption } from '../../shared/types'
+import categoriesData from '../../server-api/data/categories.json'
+import productsData from '../../server-api/data/products.json'
+import type { Category, Product, ProductColor, SortOption } from '~/types'
 
 const categories = categoriesData as Category[]
 const products = productsData as Product[]

@@ -1,24 +1,38 @@
 {
-  "name": "ikea-turkiye-bsm308",
+  "name": "ikea-klon-bsm308",
   "private": true,
   "type": "module",
+  "engines": { "node": ">=20" },
   "scripts": {
+    "api": "tsx watch server-api/index.ts",
     "dev": "nuxt dev",
-    "build": "nuxt build",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "dev:all": "tsx scripts/with-api.ts nuxt dev",
+    "build": "tsx scripts/with-api.ts nuxt build",
+    "generate": "tsx scripts/with-api.ts nuxt generate",
+    "preview": "tsx scripts/with-api.ts nuxt preview",
+    "emulators": "npx -y firebase-tools@latest emulators:start --project demo-ikea-klon",
+    "seed": "tsx scripts/seed-emulator.ts",
+    "test": "vitest run",
+    "typecheck": "nuxt typecheck",
+    "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@pinia/nuxt": "^1.0.3",
-    "nuxt": "^4.7.1",
-    "pinia": "^4.1.0",
+    "@pinia/nuxt": "^0.11.3",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "firebase": "^12.0.0",
+    "nuxt": "^3.21.0",
+    "pinia": "^3.0.4",
+    "tsx": "^4.20.0",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
     "typescript": "^5.8.2",
-    "vue-tsc": "^3.4.1"
+    "vitest": "^3.2.0",
+    "vue-tsc": "^3.0.0"
   }
 }

@@ -6,6 +6,10 @@ node_modules
 .data
 dist
 .env
+.env.*
+!.env.example
 .DS_Store
 *.log
 artifacts
+.firebase
+emulator-data

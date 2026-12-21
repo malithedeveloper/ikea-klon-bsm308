@@ -1,4 +1,4 @@
-import type { ProductDetailApiResponse } from '../../../shared/types'
+import type { ProductDetailApiResponse } from '~/types'
 import { getAllProducts, getCategoryById } from '../../utils/catalog'
 
 export default defineEventHandler((event): ProductDetailApiResponse => {
