@@ -23,12 +23,12 @@ function parseSortParam(raw: unknown): SortOption {
   return 'featured'
 }
 
-export function useProductFilters(fixedCategorySlug?: string) {
+export function useProductFilters() {
   const route = useRoute()
   const router = useRouter()
 
   const readFromQuery = (query: LocationQuery): ProductFilterState => ({
-    category: fixedCategorySlug ?? (typeof query.category === 'string' ? query.category : ''),
+    category: typeof query.category === 'string' ? query.category : '',
     minPrice: parseNumberParam(query.minPrice),
     maxPrice: parseNumberParam(query.maxPrice),
     color: typeof query.color === 'string' ? query.color : '',
@@ -45,22 +45,13 @@ export function useProductFilters(fixedCategorySlug?: string) {
   watch(
     () => route.query,
     (nextQuery) => {
-      const parsed = readFromQuery(nextQuery)
-      filters.category = parsed.category
-      filters.minPrice = parsed.minPrice
-      filters.maxPrice = parsed.maxPrice
-      filters.color = parsed.color
-      filters.inStockOnly = parsed.inStockOnly
-      filters.discountedOnly = parsed.discountedOnly
-      filters.newOnly = parsed.newOnly
-      filters.sort = parsed.sort
-      filters.page = parsed.page
+      Object.assign(filters, readFromQuery(nextQuery))
     }
   )
 
   const syncToUrl = () => {
     const query: Record<string, string> = {}
-    if (!fixedCategorySlug && filters.category) query.category = filters.category
+    if (filters.category) query.category = filters.category
     if (filters.minPrice !== null) query.minPrice = String(filters.minPrice)
     if (filters.maxPrice !== null) query.maxPrice = String(filters.maxPrice)
     if (filters.color) query.color = filters.color
@@ -92,7 +83,7 @@ export function useProductFilters(fixedCategorySlug?: string) {
 
   const activeFilterCount = computed(() => {
     let count = 0
-    if (!fixedCategorySlug && filters.category) count++
+    if (filters.category) count++
     if (filters.minPrice !== null) count++
     if (filters.maxPrice !== null) count++
     if (filters.color) count++
@@ -103,24 +94,13 @@ export function useProductFilters(fixedCategorySlug?: string) {
   })
 
   const resetFilters = () => {
-    filters.category = fixedCategorySlug ?? ''
-    filters.minPrice = null
-    filters.maxPrice = null
-    filters.color = ''
-    filters.inStockOnly = false
-    filters.discountedOnly = false
-    filters.newOnly = false
-    filters.sort = 'featured'
-    filters.page = 1
+    Object.assign(filters, readFromQuery({}))
     syncToUrl()
   }
 
   const updateFilters = (patch: Partial<ProductFilterState>) => {
     // Filtre degisince ilk sayfaya donulur; yalnizca sayfa degisiyorsa patch.page gecerlidir.
     Object.assign(filters, { page: 1 }, patch)
-    if (fixedCategorySlug) {
-      filters.category = fixedCategorySlug
-    }
     syncToUrl()
   }
 
