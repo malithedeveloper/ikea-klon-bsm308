@@ -1,101 +1,62 @@
-import { ref, watch } from 'vue'
-import { defineStore } from 'pinia'
+import type { Product, Toast } from '~/types'
 
-const CITY_STORAGE_KEY = 'ikea-bsm308-location-v1'
+const LOCATION_KEY = 'ikea-bsm308-location-v1'
+const TOAST_DURATION = 3500
+const MAX_COMPARE = 3
 
 export type NavDrawerTab = 'main' | 'urunler' | 'odalar'
-export type InfoDrawerTopic = 'stores' | 'services' | 'delivery' | 'academic' | null
-
-export const TURKEY_CITIES: Record<string, string[]> = {
-  'İstanbul': ['Ümraniye', 'Bayrampaşa', 'Kartal', 'Beşiktaş', 'Kadıköy'],
-  'Ankara': ['Mamak', 'Çankaya', 'Yenimahalle'],
-  'İzmir': ['Bornova', 'Karşıyaka', 'Konak'],
-  'Bursa': ['Osmangazi', 'Nilüfer'],
-  'Antalya': ['Kepez', 'Muratpaşa'],
-  'Kocaeli': ['İzmit', 'Gebze'],
-  'Sakarya': ['Serdivan', 'Adapazarı']
-}
+export type Overlay = 'nav' | 'location' | 'account' | 'cart' | 'login' | 'quickView'
 
 export const useUiStore = defineStore('ui', () => {
-  const navDrawerOpen = ref(false)
+  // Tek deger tutuldugu icin ayni anda iki cekmece acik kalamaz.
+  const activeOverlay = ref<Overlay | null>(null)
   const navDrawerTab = ref<NavDrawerTab>('main')
-  const locationDrawerOpen = ref(false)
-  const accountDrawerOpen = ref(false)
-  const infoDrawerTopic = ref<InfoDrawerTopic>(null)
+  const quickViewProduct = ref<Product | null>(null)
 
   const selectedCity = ref('')
   const selectedDistrict = ref('')
-  const hydrated = ref(false)
 
   const compareMode = ref(false)
   const compareIds = ref<number[]>([])
 
-  const hydrate = () => {
-    if (!import.meta.client || hydrated.value) return
-    try {
-      const raw = localStorage.getItem(CITY_STORAGE_KEY)
-      if (raw) {
-        const parsed = JSON.parse(raw)
-        if (parsed && typeof parsed.city === 'string') {
-          selectedCity.value = parsed.city
-          selectedDistrict.value = typeof parsed.district === 'string' ? parsed.district : ''
-        }
-      }
-    } catch {
-      // Gecersiz yerel veri varsa varsayilan bos konumla devam eder.
-    }
-    hydrated.value = true
+  const toasts = ref<Toast[]>([])
+  let nextToastId = 1
+
+  const open = (overlay: Exclude<Overlay, 'nav' | 'quickView'>) => {
+    activeOverlay.value = overlay
   }
 
-  watch([selectedCity, selectedDistrict], ([city, district]) => {
-    if (!import.meta.client || !hydrated.value) return
-    try {
-      localStorage.setItem(CITY_STORAGE_KEY, JSON.stringify({ city, district }))
-    } catch {
-      // Depolama yazilamazsa yalnizca oturum icinde tutulur.
-    }
-  })
-
-  const closeAllDrawers = () => {
-    navDrawerOpen.value = false
-    locationDrawerOpen.value = false
-    accountDrawerOpen.value = false
-    infoDrawerTopic.value = null
-  }
-
-  const openNavDrawer = (tab: NavDrawerTab = 'main') => {
-    locationDrawerOpen.value = false
-    accountDrawerOpen.value = false
-    infoDrawerTopic.value = null
+  const openNav = (tab: NavDrawerTab = 'main') => {
     navDrawerTab.value = tab
-    navDrawerOpen.value = true
+    activeOverlay.value = 'nav'
   }
 
-  const openLocationDrawer = () => {
-    closeAllDrawers()
-    locationDrawerOpen.value = true
+  const openQuickView = (product: Product) => {
+    quickViewProduct.value = product
+    activeOverlay.value = 'quickView'
   }
 
-  const openAccountDrawer = () => {
-    closeAllDrawers()
-    accountDrawerOpen.value = true
+  const close = () => {
+    activeOverlay.value = null
   }
 
-  const openInfoDrawer = (topic: Exclude<InfoDrawerTopic, null>) => {
-    closeAllDrawers()
-    infoDrawerTopic.value = topic
+  const hydrate = () => {
+    const saved = readStorage(LOCATION_KEY)
+    if (typeof saved !== 'object' || saved === null) return
+    if ('city' in saved && typeof saved.city === 'string') selectedCity.value = saved.city
+    if ('district' in saved && typeof saved.district === 'string') selectedDistrict.value = saved.district
   }
 
   const saveLocation = (city: string, district: string) => {
     selectedCity.value = city
     selectedDistrict.value = district
-    locationDrawerOpen.value = false
+    writeStorage(LOCATION_KEY, { city, district })
   }
 
   const toggleCompareProduct = (productId: number) => {
     if (compareIds.value.includes(productId)) {
       compareIds.value = compareIds.value.filter((id) => id !== productId)
-    } else if (compareIds.value.length < 3) {
+    } else if (compareIds.value.length < MAX_COMPARE) {
       compareIds.value = [...compareIds.value, productId]
     }
   }
@@ -105,24 +66,20 @@ export const useUiStore = defineStore('ui', () => {
     compareMode.value = false
   }
 
+  const dismissToast = (id: number) => {
+    toasts.value = toasts.value.filter((toast) => toast.id !== id)
+  }
+
+  const pushToast = (toast: Omit<Toast, 'id'>) => {
+    const id = nextToastId++
+    toasts.value = [...toasts.value.slice(-2), { ...toast, id }]
+    setTimeout(() => dismissToast(id), TOAST_DURATION)
+  }
+
   return {
-    navDrawerOpen,
-    navDrawerTab,
-    locationDrawerOpen,
-    accountDrawerOpen,
-    infoDrawerTopic,
-    selectedCity,
-    selectedDistrict,
-    compareMode,
-    compareIds,
-    hydrate,
-    closeAllDrawers,
-    openNavDrawer,
-    openLocationDrawer,
-    openAccountDrawer,
-    openInfoDrawer,
-    saveLocation,
-    toggleCompareProduct,
-    clearCompare
+    activeOverlay, navDrawerTab, quickViewProduct, selectedCity, selectedDistrict,
+    compareMode, compareIds, toasts,
+    open, openNav, openQuickView, close, hydrate, saveLocation,
+    toggleCompareProduct, clearCompare, pushToast, dismissToast
   }
 })
