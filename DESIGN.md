@@ -12,7 +12,7 @@ Bu arayüz, IKEA Türkiye (https://www.ikea.com.tr/) referans alınarak gelişti
 
 ## Renk Paleti (WCAG AA Doğrulamalı)
 
-Tüm metin ve arayüz kontrastları `contrast-check.py` ile doğrulanmıştır.
+Metin ve arayüz kontrastları ilk sürümde ölçülmüştür.
 
 - Sayfa zemini (nötr): `#FFFFFF`
 - İkincil yüzey (arama çubuğu, filtre çipleri, alt bilgi, editoryal şerit): `#F5F5F5`

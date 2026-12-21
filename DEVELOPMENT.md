@@ -2,6 +2,8 @@
 
 Bu belge, **IKEA Türkiye Klone (BSM308)** projesinin başlangıç analizinden üretim derlemesi ve tarayıcı testlerine kadar tüm geliştirme aşamalarını ve alınan teknik kararları kaydeder.
 
+> **Not:** Bu günlük projenin ilk sürümünü (Nuxt 4, Nitro, pnpm) anlatır ve tarihçe olarak saklanır. Dosya yolları ve sayılar o sürüme aittir. İkinci aşama için [AI-LOG.md](AI-LOG.md) dosyasına bakın.
+
 ---
 
 ## Aşama 1: Referans Sitenin Analizi
