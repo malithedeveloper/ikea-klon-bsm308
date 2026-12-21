@@ -1,97 +1,32 @@
 <script setup lang="ts">
-import type { Category } from '~/types'
+withDefaults(defineProps<{ collapsed?: boolean }>(), { collapsed: false })
+const emit = defineEmits<{ open: [tab: 'urunler' | 'odalar'] }>()
 
-interface Props {
-  categories: Category[]
-  categoryMenuOpen: boolean
-  collapsed?: boolean
-}
-
-withDefaults(defineProps<Props>(), {
-  collapsed: false
-})
-
-const emit = defineEmits<{
-  openUrunler: []
-  openOdalar: []
-  closeMenus: []
-}>()
-
-const route = useRoute()
+const links = [
+  { label: 'İNDİRİM', to: '/urunler?discounted=true', tone: 'sale' },
+  { label: 'Kampanyalar', to: '/kampanya', tone: '' },
+  { label: 'Yılbaşı', to: '/kategori/yilbasi', tone: 'green' },
+  { label: 'BESTÅ Kampanyası', to: '/kampanya/besta-indirimi', tone: 'accent' },
+  { label: 'YENİ', to: '/urunler?new=true', tone: 'accent' },
+  { label: 'Seriler', to: '/seri', tone: '' },
+  { label: 'Tüm Ürünler', to: '/urunler', tone: '' }
+]
 </script>
 
 <template>
   <nav class="nav-strip" :class="{ 'nav-strip--collapsed': collapsed }" aria-label="Ana kategori navigasyonu">
     <div class="container nav-strip__inner">
-      <button
-        type="button"
-        class="nav-strip__link nav-strip__btn"
-        :class="{ 'nav-strip__link--active': categoryMenuOpen }"
-        :aria-expanded="categoryMenuOpen"
-        aria-controls="ikea-left-drawer"
-        @click="emit('openUrunler')"
-      >
-        Ürünler
-      </button>
-
-      <button
-        type="button"
-        class="nav-strip__link nav-strip__btn"
-        aria-controls="ikea-left-drawer"
-        @click="emit('openOdalar')"
-      >
-        Odalar
-      </button>
-
+      <button type="button" class="nav-strip__link nav-strip__btn" @click="emit('open', 'urunler')">Ürünler</button>
+      <button type="button" class="nav-strip__link nav-strip__btn" @click="emit('open', 'odalar')">Odalar</button>
       <NuxtLink
-        to="/urunler?discounted=true"
-        class="nav-strip__link nav-strip__link--sale"
-        @click="emit('closeMenus')"
-      >
-        İNDİRİM
-      </NuxtLink>
-
-      <NuxtLink
-        to="/urunler?discounted=true&sort=price-asc"
+        v-for="link in links"
+        :key="link.to"
+        :to="link.to"
         class="nav-strip__link"
-        @click="emit('closeMenus')"
+        :class="link.tone && `nav-strip__link--${link.tone}`"
+        exact-active-class="nav-strip__link--active"
       >
-        Fırsatlar
-      </NuxtLink>
-
-      <NuxtLink
-        to="/kategori/ev-dekorasyonu"
-        class="nav-strip__link nav-strip__link--green"
-        :class="{ 'nav-strip__link--active': route.path === '/kategori/ev-dekorasyonu' }"
-        @click="emit('closeMenus')"
-      >
-        Yılbaşı
-      </NuxtLink>
-
-      <NuxtLink
-        to="/kategori/dolaplar"
-        class="nav-strip__link nav-strip__link--accent"
-        :class="{ 'nav-strip__link--active': route.path === '/kategori/dolaplar' }"
-        @click="emit('closeMenus')"
-      >
-        BESTÅ Kampanyası
-      </NuxtLink>
-
-      <NuxtLink
-        to="/urunler?new=true"
-        class="nav-strip__link nav-strip__link--accent"
-        @click="emit('closeMenus')"
-      >
-        YENİ
-      </NuxtLink>
-
-      <NuxtLink
-        to="/urunler"
-        class="nav-strip__link"
-        :class="{ 'nav-strip__link--active': route.path === '/urunler' && !route.query.discounted && !route.query.new }"
-        @click="emit('closeMenus')"
-      >
-        İyi Fikirler
+        {{ link.label }}
       </NuxtLink>
     </div>
   </nav>

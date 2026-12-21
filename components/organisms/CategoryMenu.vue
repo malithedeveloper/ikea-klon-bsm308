@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
 import type { Category } from '~/types'
 import type { NavDrawerTab } from '~/stores/ui'
 
@@ -9,7 +8,7 @@ interface Props {
   activeTab: NavDrawerTab
 }
 
-const props = defineProps<Props>()
+defineProps<Props>()
 
 const emit = defineEmits<{
   close: []
@@ -20,60 +19,20 @@ const rooms = [
   { name: 'Oturma Odası', to: '/kategori/koltuklar', desc: 'Kanepeler, berjerler ve orta sehpalar' },
   { name: 'Yemek Odası', to: '/kategori/masalar', desc: 'Masif yemek masaları ve sandalyeler' },
   { name: 'Yatak Odası', to: '/kategori/yataklar', desc: 'Karyolalar, yataklar ve şifonyerler' },
-  { name: 'Çalışma Alanı', to: '/kategori/sandalyeler', desc: 'Çalışma masaları ve ergonomik sandalyeler' },
+  { name: 'Çalışma Alanı', to: '/kategori/calisma-alani', desc: 'Çalışma masaları ve ergonomik sandalyeler' },
   { name: 'Depolama ve Antre', to: '/kategori/dolaplar', desc: 'BILLY kitaplıklar ve BESTÅ üniteleri' },
   { name: 'Aydınlatma Köşesi', to: '/kategori/aydinlatma', desc: 'Sarkıt avizeler, lambader ve masa lambaları' },
   { name: 'Ev Dekorasyonu', to: '/kategori/ev-dekorasyonu', desc: 'Aynalar, çerçeveler, halı ve vazolar' },
   { name: 'Mutfak ve Sofra', to: '/kategori/mutfak-urunleri', desc: 'Seramik takımlar ve döküm pişirme gereçleri' }
 ]
 
-const handleKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Escape' && props.open) {
-    emit('close')
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown)
-})
 </script>
 
 <template>
-  <Teleport to="body">
-    <Transition name="ikea-drawer-left">
-      <div
-        v-if="open"
-        id="ikea-left-drawer"
-        class="ikea-drawer-backdrop"
-        role="dialog"
-        aria-modal="true"
-        aria-label="IKEA Türkiye kategori ve gezinme menüsü"
-        @click.self="emit('close')"
-      >
-        <aside class="ikea-left-drawer">
-        <div class="ikea-left-drawer__top">
-          <button
-            type="button"
-            class="ikea-left-drawer__close"
-            aria-label="Menüyü kapat"
-            @click="emit('close')"
-          >
-            <span class="ikea-icon ikea-icon--close" aria-hidden="true" />
-          </button>
-
-          <NuxtLink to="/" class="drawer-logo" aria-label="Ana sayfa" @click="emit('close')">
-            <img
-              src="/ikea-assets/img/logo.svg"
-              alt="IKEA"
-              width="90"
-              height="36"
-            >
-          </NuxtLink>
-        </div>
+  <BaseDialog :open="open" title="Menü" placement="left" @close="emit('close')">
+    <template #header>
+      <NuxtLink to="/" aria-label="Ana sayfa" @click="emit('close')"><AppLogo /></NuxtLink>
+    </template>
 
         <div class="ikea-left-drawer__body">
           <Transition name="drawer-tab" mode="out-in">
@@ -81,29 +40,29 @@ onUnmounted(() => {
               <div class="drawer-primary-links">
                 <button type="button" class="drawer-big-link" @click="emit('changeTab', 'urunler')">
                   <span>Ürünler</span>
-                  <span class="ikea-icon ikea-icon--chevron-right drawer-arrow" aria-hidden="true" />
+                  <AppIcon name="chevron-right" class="drawer-arrow" />
                 </button>
                 <button type="button" class="drawer-big-link" @click="emit('changeTab', 'odalar')">
                   <span>Odalar</span>
-                  <span class="ikea-icon ikea-icon--chevron-right drawer-arrow" aria-hidden="true" />
+                  <AppIcon name="chevron-right" class="drawer-arrow" />
                 </button>
                 <NuxtLink to="/urunler?discounted=true" class="drawer-big-link drawer-big-link--red" @click="emit('close')">
                   İNDİRİM
                 </NuxtLink>
-                <NuxtLink to="/urunler?discounted=true&sort=price-asc" class="drawer-big-link" @click="emit('close')">
-                  Fırsatlar
+                <NuxtLink to="/kampanya" class="drawer-big-link" @click="emit('close')">
+                  Kampanyalar
                 </NuxtLink>
-                <NuxtLink to="/kategori/ev-dekorasyonu" class="drawer-big-link drawer-big-link--green" @click="emit('close')">
+                <NuxtLink to="/kategori/yilbasi" class="drawer-big-link drawer-big-link--green" @click="emit('close')">
                   Yılbaşı
                 </NuxtLink>
-                <NuxtLink to="/kategori/dolaplar" class="drawer-big-link drawer-big-link--accent" @click="emit('close')">
+                <NuxtLink to="/kampanya/besta-indirimi" class="drawer-big-link drawer-big-link--accent" @click="emit('close')">
                   BESTÅ Kampanyası
                 </NuxtLink>
                 <NuxtLink to="/urunler?new=true" class="drawer-big-link drawer-big-link--accent" @click="emit('close')">
                   YENİ
                 </NuxtLink>
-                <NuxtLink to="/urunler" class="drawer-big-link" @click="emit('close')">
-                  İyi Fikirler
+                <NuxtLink to="/seri" class="drawer-big-link" @click="emit('close')">
+                  Seriler
                 </NuxtLink>
               </div>
 
@@ -117,8 +76,14 @@ onUnmounted(() => {
                 <NuxtLink to="/sepet" class="drawer-plain-link" @click="emit('close')">
                   Alışveriş Sepetim
                 </NuxtLink>
-                <NuxtLink to="/arama" class="drawer-plain-link" @click="emit('close')">
-                  Detaylı Ürün Arama
+                <NuxtLink to="/hesabim" class="drawer-plain-link" @click="emit('close')">
+                  Hesabım
+                </NuxtLink>
+                <NuxtLink to="/magazalar" class="drawer-plain-link" @click="emit('close')">
+                  Mağazalar
+                </NuxtLink>
+                <NuxtLink to="/sss" class="drawer-plain-link" @click="emit('close')">
+                  SSS / Yardım
                 </NuxtLink>
               </div>
             </div>
@@ -131,7 +96,7 @@ onUnmounted(() => {
                   aria-label="Ana menüye dön"
                   @click="emit('changeTab', 'main')"
                 >
-                  <span class="ikea-icon ikea-icon--chevron-left" aria-hidden="true" />
+                  <AppIcon name="chevron-left" />
                 </button>
                 <h2 class="drawer-subhead__title">Ürünler</h2>
               </div>
@@ -182,7 +147,7 @@ onUnmounted(() => {
                   aria-label="Ana menüye dön"
                   @click="emit('changeTab', 'main')"
                 >
-                  <span class="ikea-icon ikea-icon--chevron-left" aria-hidden="true" />
+                  <AppIcon name="chevron-left" />
                 </button>
                 <h2 class="drawer-subhead__title">Odalar</h2>
               </div>
@@ -202,61 +167,12 @@ onUnmounted(() => {
             </div>
           </Transition>
         </div>
-        </aside>
-      </div>
-    </Transition>
-  </Teleport>
+  </BaseDialog>
 </template>
 
 <style scoped>
-.ikea-drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2600;
-  background-color: rgba(17, 17, 17, 0.45);
-  display: flex;
-}
-
-/* Referans ikea.com.tr soldan acilan 460px beyaz menu cekmecesi */
-.ikea-left-drawer {
-  width: min(460px, 92vw);
-  height: 100%;
-  background-color: var(--color-bg);
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-}
-
-.ikea-left-drawer__top {
-  display: flex;
-  align-items: center;
-  gap: 2.25rem;
-  padding: 1.5rem 2rem 1.25rem 2.25rem;
-}
-
-.ikea-left-drawer__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--color-ink);
-}
-
-.ikea-left-drawer__close:hover {
-  background-color: var(--color-surface);
-}
-
-.drawer-logo {
-  display: inline-flex;
-  align-items: center;
-}
-
 .ikea-left-drawer__body {
-  padding: 0.5rem 2rem 2.5rem 6.5rem;
+  padding: 0.5rem 0.5rem 2.5rem 3rem;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -271,7 +187,7 @@ onUnmounted(() => {
 
 .drawer-back-btn {
   position: absolute;
-  left: -4.25rem;
+  left: -3.25rem;
   width: 44px;
   height: 44px;
   border: 0;

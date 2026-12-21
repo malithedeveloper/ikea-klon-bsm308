@@ -1,11 +1,34 @@
 <script setup lang="ts">
-import type { Category } from '~/types'
+const auth = useAuthStore()
+const catalog = useCatalogStore()
 
-const uiStore = useUiStore()
-const authStore = useAuthStore()
-const { data: categories } = await useFetch<Category[]>('/api/categories', {
-  default: () => []
-})
+const columns = [
+  {
+    title: 'Hakkımızda',
+    links: [
+      { label: 'Proje Hakkında', to: '/hakkimizda' },
+      { label: 'Mağazalar', to: '/magazalar' },
+      { label: 'Seriler', to: '/seri' },
+      { label: 'Kampanyalar', to: '/kampanya' }
+    ]
+  },
+  {
+    title: 'Müşteri Hizmetleri',
+    links: [
+      { label: 'SSS / Yardım', to: '/sss' },
+      { label: 'İletişim', to: '/iletisim' },
+      { label: 'İade ve Değişim', to: '/iade-kosullari' },
+      { label: 'Sipariş Takibi', to: '/hesabim/siparisler' }
+    ]
+  },
+  {
+    title: 'Yasal',
+    links: [
+      { label: 'Gizlilik Politikası', to: '/gizlilik-politikasi' },
+      { label: 'Kullanım Koşulları', to: '/kullanim-kosullari' }
+    ]
+  }
+]
 </script>
 
 <template>
@@ -16,23 +39,11 @@ const { data: categories } = await useFetch<Category[]>('/api/categories', {
         <div class="footer-lead__block">
           <h2 class="footer-lead__title">IKEA Aile</h2>
           <p class="footer-lead__text">
-            Beğendiğiniz ürünleri favorilerinize ekleyebilir, sepetinizi tarayıcınızda güvenle saklayabilirsiniz.
+            Beğendiğiniz ürünleri favorilerinize ekleyebilir, sepetinize her cihazdan ulaşabilirsiniz.
           </p>
-          <NuxtLink
-            v-if="!authStore.isAuthenticated"
-            to="/giris"
-            class="btn-ikea-dark footer-lead__btn"
-          >
-            Üye Girişi / Üye Ol
-          </NuxtLink>
-          <button
-            v-else
-            type="button"
-            class="btn-ikea-dark footer-lead__btn"
-            @click="uiStore.openAccountDrawer()"
-          >
-            Hesabım ({{ authStore.displayName }})
-          </button>
+          <AppButton :to="auth.isAuthenticated ? '/hesabim' : '/giris'" class="footer-lead__btn">
+            {{ auth.isAuthenticated ? `Hesabım (${auth.displayName})` : 'Üye Girişi / Üye Ol' }}
+          </AppButton>
         </div>
 
         <div class="footer-lead__block">
@@ -41,16 +52,16 @@ const { data: categories } = await useFetch<Category[]>('/api/categories', {
             Bu uygulama BSM308 Web Programlama dersi için hazırlanmış bağımsız bir öğrenci projesidir;
             IKEA Türkiye'nin resmi internet sitesi değildir.
           </p>
-          <NuxtLink to="/urunler" class="btn-ikea-dark footer-lead__btn">
+          <AppButton to="/urunler" variant="dark" class="footer-lead__btn">
             Tüm Ürünleri İncele
-          </NuxtLink>
+          </AppButton>
         </div>
       </div>
 
       <div class="footer-col">
         <h3 class="footer-col__title">Popüler Kategoriler</h3>
         <ul class="footer-links">
-          <li v-for="cat in categories" :key="cat.slug">
+          <li v-for="cat in catalog.categories" :key="cat.slug">
             <NuxtLink :to="`/kategori/${cat.slug}`" class="footer-link">
               {{ cat.name }}
             </NuxtLink>
@@ -58,71 +69,11 @@ const { data: categories } = await useFetch<Category[]>('/api/categories', {
         </ul>
       </div>
 
-      <div class="footer-col">
-        <h3 class="footer-col__title">Hakkımızda</h3>
+      <div v-for="column in columns" :key="column.title" class="footer-col">
+        <h3 class="footer-col__title">{{ column.title }}</h3>
         <ul class="footer-links">
-          <li>
-            <button type="button" class="footer-link footer-link--btn" @click="uiStore.openInfoDrawer('academic')">
-              Proje Kapsamı (BSM308)
-            </button>
-          </li>
-          <li>
-            <NuxtLink to="/urunler" class="footer-link">Tüm Ürün Kataloğu</NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/urunler?discounted=true" class="footer-link">İndirimli Ürünler</NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/urunler?new=true" class="footer-link">Yeni Gelenler</NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/arama" class="footer-link">Detaylı Arama</NuxtLink>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-col__title">Müşteri Hizmetleri</h3>
-        <ul class="footer-links">
-          <li>
-            <button type="button" class="footer-link footer-link--btn" @click="uiStore.openInfoDrawer('services')">
-              Teslimat ve Hizmetler
-            </button>
-          </li>
-          <li>
-            <NuxtLink to="/urunler?inStock=true" class="footer-link">Stok Sorgula</NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/sepet" class="footer-link">Alışveriş Sepetim</NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/favoriler" class="footer-link">Favorilerim</NuxtLink>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-col__title">Diğer</h3>
-        <ul class="footer-links">
-          <li>
-            <button type="button" class="footer-link footer-link--btn" @click="uiStore.openInfoDrawer('stores')">
-              Size En Yakın IKEA
-            </button>
-          </li>
-          <li>
-            <button type="button" class="footer-link footer-link--btn" @click="uiStore.openLocationDrawer()">
-              İl / İlçe Seçimi
-            </button>
-          </li>
-          <li>
-            <a
-              href="https://www.ikea.com.tr/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link"
-            >
-              Referans: ikea.com.tr
-            </a>
+          <li v-for="link in column.links" :key="link.to">
+            <NuxtLink :to="link.to" class="footer-link">{{ link.label }}</NuxtLink>
           </li>
         </ul>
       </div>
@@ -132,7 +83,7 @@ const { data: categories } = await useFetch<Category[]>('/api/categories', {
       <p class="footer-legal">
         Bu site BSM308 Web Programlama dersi kapsamında geliştirilen bağımsız ve eğitim amaçlı bir
         üniversite projesidir; IKEA Türkiye'nin resmi internet sitesi değildir. Fiyatlar ve stoklar
-        örnek verilerdir, görseller Unsplash lisanslı kaynaklardan derlenmiştir.
+        örnek verilerdir, ürün görselleri Unsplash kaynaklıdır; logo, yazı tipi ve kampanya görselleri IKEA'ya aittir.
       </p>
       <a
         href="https://www.ikea.com.tr/"

@@ -1,70 +1,33 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
-import type { Category } from '~/types'
-
 const route = useRoute()
-const cartStore = useCartStore()
-const favoritesStore = useFavoritesStore()
-const uiStore = useUiStore()
-const authStore = useAuthStore()
+const cart = useCartStore()
+const favorites = useFavoritesStore()
+const ui = useUiStore()
+const auth = useAuthStore()
+const catalog = useCatalogStore()
 
 const isScrolled = ref(false)
-const cartBump = ref(false)
-const favBump = ref(false)
-
-const { data: categoriesData } = await useFetch<Category[]>('/api/categories', {
-  default: () => []
-})
-
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 110
 }
+
+const utilityLinks = [
+  { label: 'Size En Yakın IKEA', to: '/magazalar' },
+  { label: 'Seriler', to: '/seri' },
+  { label: 'Kampanyalar', to: '/kampanya' },
+  { label: 'Sipariş Takibi', to: '/hesabim/siparisler' },
+  { label: 'SSS / Yardım', to: '/sss' },
+  { label: 'İletişim', to: '/iletisim' },
+  { label: 'Proje Hakkında', to: '/hakkimizda' }
+]
 
 onMounted(() => {
   handleScroll()
   window.addEventListener('scroll', handleScroll, { passive: true })
 })
+onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
-
-watch(
-  () => cartStore.totalItems,
-  (nextVal, prevVal) => {
-    if (prevVal !== undefined && nextVal !== prevVal) {
-      cartBump.value = false
-      requestAnimationFrame(() => {
-        cartBump.value = true
-      })
-      setTimeout(() => {
-        cartBump.value = false
-      }, 360)
-    }
-  }
-)
-
-watch(
-  () => favoritesStore.count,
-  (nextVal, prevVal) => {
-    if (prevVal !== undefined && nextVal !== prevVal) {
-      favBump.value = false
-      requestAnimationFrame(() => {
-        favBump.value = true
-      })
-      setTimeout(() => {
-        favBump.value = false
-      }, 360)
-    }
-  }
-)
-
-watch(
-  () => route.fullPath,
-  () => {
-    uiStore.closeAllDrawers()
-  }
-)
+watch(() => route.fullPath, () => ui.close())
 </script>
 
 <template>
@@ -72,44 +35,11 @@ watch(
     <!-- >= 1200px gorunen referans ikea.com.tr ust yardimci baglanti seridi -->
     <div class="utility-bar">
       <div class="container utility-bar__inner">
-        <div class="utility-bar__links">
-          <button type="button" class="utility-bar__link" @click="uiStore.openInfoDrawer('stores')">
-            Size En Yakın IKEA
-          </button>
-          <button type="button" class="utility-bar__link" @click="uiStore.openInfoDrawer('services')">
-            Hizmetler
-          </button>
-          <button
-            type="button"
-            class="utility-bar__link"
-            @click="authStore.isAuthenticated ? uiStore.openAccountDrawer() : navigateTo('/giris')"
-          >
-            IKEA Aile
-          </button>
-          <NuxtLink to="/urunler?category=masalar" class="utility-bar__link">
-            IKEA Kurumsal Satış
+        <nav class="utility-bar__links" aria-label="Yardımcı bağlantılar">
+          <NuxtLink v-for="link in utilityLinks" :key="link.to" :to="link.to" class="utility-bar__link">
+            {{ link.label }}
           </NuxtLink>
-          <NuxtLink to="/kategori/mutfak-urunleri" class="utility-bar__link">
-            IKEA Mutfak
-          </NuxtLink>
-          <button
-            type="button"
-            class="utility-bar__link"
-            @click="authStore.orders.length > 0 ? uiStore.openAccountDrawer() : navigateTo('/sepet')"
-          >
-            Sipariş Takibi
-          </button>
-          <NuxtLink to="/urunler?inStock=true" class="utility-bar__link">
-            Stok Sorgula
-          </NuxtLink>
-          <button type="button" class="utility-bar__link" @click="uiStore.openInfoDrawer('academic')">
-            Eğitim Projesi (BSM308)
-          </button>
-        </div>
-
-        <button type="button" class="utility-bar__right-link" @click="uiStore.openInfoDrawer('academic')">
-          Türkçe
-        </button>
+        </nav>
       </div>
     </div>
 
@@ -120,8 +50,8 @@ watch(
           type="button"
           class="desktop-hamburger"
           aria-label="Menüyü aç"
-          :aria-expanded="uiStore.navDrawerOpen"
-          @click="uiStore.openNavDrawer('main')"
+          :aria-expanded="ui.activeOverlay === 'nav'"
+          @click="ui.openNav()"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M20 8H4V6h16v2zm0 5H4v-2h16v2zm0 5H4v-2h16v2z" />
@@ -130,36 +60,30 @@ watch(
 
         <div class="container main-header__inner">
           <NuxtLink to="/" class="ikea-logo" aria-label="IKEA Türkiye Klone ana sayfa">
-            <img
-              src="/ikea-assets/img/logo.svg"
-              alt="IKEA"
-              class="ikea-logo__img"
-              width="90"
-              height="36"
-            >
+            <AppLogo class="ikea-logo__img" />
           </NuxtLink>
 
           <div class="main-header__search">
-            <SearchBar />
+            <HeaderSearch />
           </div>
 
           <div class="main-header__actions">
             <button
               type="button"
               class="header-pill-btn header-location-btn"
-              @click="uiStore.openLocationDrawer()"
+              @click="ui.open('location')"
             >
-              <span class="ikea-icon ikea-icon--store header-glyph" aria-hidden="true" />
-              <span>{{ uiStore.selectedCity || 'İl Seçiniz' }}</span>
+              <AppIcon name="store" class="header-glyph" />
+              <span>{{ ui.selectedCity || 'İl Seçiniz' }}</span>
             </button>
 
             <NuxtLink
-              v-if="!authStore.isAuthenticated"
+              v-if="!auth.isAuthenticated"
               to="/giris"
               class="header-pill-btn header-account-btn"
               aria-label="Üye Girişi veya Üye Ol"
             >
-              <span class="ikea-icon ikea-icon--user header-glyph" aria-hidden="true" />
+              <AppIcon name="user" class="header-glyph" />
               <span class="header-account-btn__text">Hej! Üye Girişi / Üye Ol</span>
             </NuxtLink>
 
@@ -167,43 +91,40 @@ watch(
               v-else
               type="button"
               class="header-pill-btn header-account-btn header-account-btn--signed"
-              :aria-label="`Hesabım: ${authStore.fullName}`"
-              @click="uiStore.openAccountDrawer()"
+              :aria-label="`Hesabım: ${auth.fullName}`"
+              @click="ui.open('account')"
             >
-              <span class="ikea-icon ikea-icon--user header-glyph" aria-hidden="true" />
-              <span class="header-account-btn__text">Hej, {{ authStore.displayName }}!</span>
+              <AppIcon name="user" class="header-glyph" />
+              <span class="header-account-btn__text">Hej, {{ auth.displayName }}!</span>
             </button>
 
             <NuxtLink
               to="/favoriler"
               class="header-icon-btn"
-              :aria-label="`Favorilerim (${favoritesStore.count} ürün)`"
+              :aria-label="`Favorilerim (${favorites.count} ürün)`"
               title="Favorilerim"
             >
-              <span class="ikea-icon ikea-icon--fav header-glyph" aria-hidden="true" />
-              <span v-if="favoritesStore.count > 0" class="icon-badge" :class="{ 'icon-badge--bump': favBump }">
-                {{ favoritesStore.count }}
-              </span>
+              <AppIcon name="fav" class="header-glyph" />
+              <AppBadge v-if="favorites.count > 0" :key="favorites.count" :count="favorites.count" class="icon-badge" />
             </NuxtLink>
 
-            <NuxtLink
-              to="/sepet"
+            <button
+              type="button"
               class="header-icon-btn"
-              :aria-label="`Alışveriş sepetim (${cartStore.totalItems} ürün)`"
+              :aria-label="`Alışveriş sepetim (${cart.totalItems} ürün)`"
               title="Sepetim"
+              @click="ui.open('cart')"
             >
-              <span class="ikea-icon ikea-icon--basket header-glyph header-glyph--basket" aria-hidden="true" />
-              <span v-if="cartStore.totalItems > 0" class="icon-badge icon-badge--blue" :class="{ 'icon-badge--bump': cartBump }">
-                {{ cartStore.totalItems }}
-              </span>
-            </NuxtLink>
+              <AppIcon name="basket" class="header-glyph header-glyph--basket" />
+              <AppBadge v-if="cart.totalItems > 0" :key="cart.totalItems" :count="cart.totalItems" tone="blue" class="icon-badge" />
+            </button>
 
             <button
               type="button"
               class="header-icon-btn mobile-hamburger"
               aria-label="Menüyü aç"
-              :aria-expanded="uiStore.navDrawerOpen"
-              @click="uiStore.openNavDrawer('main')"
+              :aria-expanded="ui.activeOverlay === 'nav'"
+              @click="ui.openNav()"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M20 8H4V6h16v2zm0 5H4v-2h16v2zm0 5H4v-2h16v2z" />
@@ -214,44 +135,15 @@ watch(
       </div>
     </div>
 
-    <NavigationMenu
-      :categories="categoriesData"
-      :category-menu-open="uiStore.navDrawerOpen && uiStore.navDrawerTab === 'urunler'"
-      :collapsed="isScrolled"
-      @open-urunler="uiStore.openNavDrawer('urunler')"
-      @open-odalar="uiStore.openNavDrawer('odalar')"
-      @close-menus="uiStore.closeAllDrawers()"
+    <NavigationMenu :collapsed="isScrolled" @open="ui.openNav($event)" />
+
+    <CategoryMenu
+      :open="ui.activeOverlay === 'nav'"
+      :categories="catalog.categories"
+      :active-tab="ui.navDrawerTab"
+      @close="ui.close()"
+      @change-tab="ui.navDrawerTab = $event"
     />
-
-    <MobileMenu
-      :open="uiStore.navDrawerOpen"
-      :categories="categoriesData"
-      @close="uiStore.navDrawerOpen = false"
-    />
-
-    <IkeaSideDrawers />
-
-    <Transition name="ikea-toast">
-      <div
-        v-if="cartStore.notice"
-        class="cart-toast"
-        role="status"
-        aria-live="polite"
-      >
-        <span>{{ cartStore.notice }}</span>
-        <div class="cart-toast__actions">
-          <NuxtLink to="/sepet" class="cart-toast__link">Sepete Git</NuxtLink>
-          <button
-            type="button"
-            class="cart-toast__close"
-            aria-label="Bildirimi kapat"
-            @click="cartStore.dismissNotice()"
-          >
-            <span class="ikea-icon ikea-icon--close" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </Transition>
   </header>
 </template>
 
@@ -445,73 +337,13 @@ watch(
 
 .icon-badge {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  min-width: 18px;
-  height: 18px;
-  padding-inline: 4px;
-  border-radius: var(--radius-full);
-  background-color: var(--color-ink);
-  color: var(--color-white);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.icon-badge--blue {
-  background-color: var(--color-ikea-blue);
-}
-
-.icon-badge--bump {
+  top: 3px;
+  right: 2px;
   animation: ikeaBadgeBump 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mobile-hamburger {
   display: none;
-}
-
-.cart-toast {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 1800;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  max-width: min(440px, calc(100vw - 2rem));
-  padding: 0.85rem 1.15rem;
-  background-color: var(--color-ink);
-  color: var(--color-white);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-popover);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.cart-toast__actions {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.cart-toast__link {
-  color: var(--color-ikea-yellow);
-  font-weight: 700;
-  text-decoration: underline;
-  white-space: nowrap;
-}
-
-.cart-toast__close {
-  width: 32px;
-  height: 32px;
-  border: 0;
-  background: transparent;
-  color: var(--color-white);
-  font-size: 1.25rem;
-  line-height: 1;
 }
 
 /* Referans ikea.com.tr: 1199px altinda ust yardimci cubuk gizlenir, hamburger saga gecer ama header tek satirda kalir */
