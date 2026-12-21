@@ -4,7 +4,11 @@ import type { Store } from '~/types'
 
 const route = useRoute()
 const city = computed(() => (typeof route.query.city === 'string' ? route.query.city : ''))
-const query = computed<ApiQuery>(() => (city.value ? { city: city.value } : {}))
+const query = computed((): ApiQuery => {
+  const params: ApiQuery = {}
+  if (city.value) params.city = city.value
+  return params
+})
 const { data, status, error, refresh } = await useApiData<Store[]>('/stores', query)
 
 const cityOptions = CITY_NAMES.map((name) => ({ value: name, label: name }))
