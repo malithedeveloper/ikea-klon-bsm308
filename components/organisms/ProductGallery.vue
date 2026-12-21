@@ -155,7 +155,7 @@ onUnmounted(() => {
         <button
           type="button"
           class="gallery__main-btn"
-          :aria-label="`${productName} görselini büyüt`"
+          :aria-label="`${badgeText} Yakınlaştır: ${productName}`.trim()"
           @click="openLightbox(activeIndex)"
         >
           <span
@@ -195,7 +195,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <div v-if="images.length > 1" class="gallery__thumbs" role="list" aria-label="Ürün küçük görselleri">
+      <div v-if="images.length > 1" class="gallery__thumbs" role="group" aria-label="Ürün küçük görselleri">
         <button
           v-for="(img, index) in images"
           :key="`mob-${img}-${index}`"
