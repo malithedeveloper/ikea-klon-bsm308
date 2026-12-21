@@ -120,4 +120,5 @@ export interface ProductFilterState {
   discountedOnly: boolean
   newOnly: boolean
   sort: SortOption
+  page: number
 }

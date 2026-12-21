@@ -1,4 +1,3 @@
-import { computed, reactive, watch } from 'vue'
 import type { LocationQuery } from 'vue-router'
 import type { ProductFilterState, SortOption } from '~/types'
 
@@ -36,7 +35,8 @@ export function useProductFilters(fixedCategorySlug?: string) {
     inStockOnly: query.inStock === 'true',
     discountedOnly: query.discounted === 'true',
     newOnly: query.new === 'true',
-    sort: parseSortParam(query.sort)
+    sort: parseSortParam(query.sort),
+    page: Math.max(1, Math.trunc(parseNumberParam(query.page) ?? 1))
   })
 
   const filters = reactive<ProductFilterState>(readFromQuery(route.query))
@@ -54,6 +54,7 @@ export function useProductFilters(fixedCategorySlug?: string) {
       filters.discountedOnly = parsed.discountedOnly
       filters.newOnly = parsed.newOnly
       filters.sort = parsed.sort
+      filters.page = parsed.page
     }
   )
 
@@ -67,13 +68,17 @@ export function useProductFilters(fixedCategorySlug?: string) {
     if (filters.discountedOnly) query.discounted = 'true'
     if (filters.newOnly) query.new = 'true'
     if (filters.sort !== 'featured') query.sort = filters.sort
+    if (filters.page > 1) query.page = String(filters.page)
+    // Arama sayfasinda aranan kelime korunur.
+    if (typeof route.query.q === 'string') query.q = route.query.q
 
-    router.replace({ query })
+    router.push({ query })
   }
 
   const apiQueryParams = computed(() => {
     const params: Record<string, string | number | boolean> = {
-      sort: filters.sort
+      sort: filters.sort,
+      page: filters.page
     }
     if (filters.category) params.category = filters.category
     if (filters.minPrice !== null) params.minPrice = filters.minPrice
@@ -106,11 +111,13 @@ export function useProductFilters(fixedCategorySlug?: string) {
     filters.discountedOnly = false
     filters.newOnly = false
     filters.sort = 'featured'
+    filters.page = 1
     syncToUrl()
   }
 
   const updateFilters = (patch: Partial<ProductFilterState>) => {
-    Object.assign(filters, patch)
+    // Filtre degisince ilk sayfaya donulur; yalnizca sayfa degisiyorsa patch.page gecerlidir.
+    Object.assign(filters, { page: 1 }, patch)
     if (fixedCategorySlug) {
       filters.category = fixedCategorySlug
     }
@@ -122,7 +129,6 @@ export function useProductFilters(fixedCategorySlug?: string) {
     apiQueryParams,
     activeFilterCount,
     updateFilters,
-    resetFilters,
-    syncToUrl
+    resetFilters
   }
 }
