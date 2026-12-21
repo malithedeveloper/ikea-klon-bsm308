@@ -1,0 +1,602 @@
+/* Referans ikea.com.tr resmi yazi tipleri (yerel olarak barindirilan woff2/woff dosyalari) */
+@font-face {
+  font-family: 'NotoIKEALatin';
+  src: url('/ikea-assets/fonts/notoikealatin-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NotoIKEALatin';
+  src: url('/ikea-assets/fonts/notoikealatin-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NotoIKEALatin';
+  src: url('/ikea-assets/fonts/notoikealatin-bold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NotoIKEALatin';
+  src: url('/ikea-assets/fonts/notoikealatin-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NotoIKEALatin';
+  src: url('/ikea-assets/fonts/notoikealatin-bolditalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AbakuTLSymSansRegular';
+  src: url('/ikea-assets/fonts/abakutlsymsans.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'icomoon';
+  src: url('/ikea-assets/fonts/icomoon.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'icomoon-new';
+  src: url('/ikea-assets/fonts/icomoon-new.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-surface-hover: #ebebeb;
+  --color-border: #dfdfdf;
+  --color-border-strong: #6e6e6e;
+  --color-ink: #111111;
+  --color-ink-secondary: #484848;
+  --color-ink-muted: #595959;
+  --color-ikea-blue: #0058a3;
+  --color-ikea-blue-hover: #004785;
+  --color-ikea-yellow: #ffdb00;
+  --color-ikea-red: #cc0008;
+  --color-ikea-red-hover: #a80006;
+  --color-ikea-green-nav: #197419;
+  --color-new-tag: #a84200;
+  --color-promo-rust: #9b3019;
+  --color-stock-ok: #0b6e00;
+  --color-stock-low: #8a5300;
+  --color-white: #ffffff;
+
+  --font-sans: 'NotoIKEALatin', 'AbakuTLSymSansRegular', 'Noto Sans', Arial, sans-serif;
+  --font-tl: 'AbakuTLSymSansRegular', 'NotoIKEALatin', sans-serif;
+
+  /* Referans ikea.com.tr masaustu ray olculeri: >=1200px sol 140px, sag 20px (1440px toplam) */
+  --ikea-max-width: 1440px;
+  --ikea-rail-left: 140px;
+  --ikea-rail-right: 20px;
+  --section-gap: clamp(2.5rem, 4.5vw, 4rem);
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 64px;
+  --radius-full: 9999px;
+
+  --shadow-popover: 0 10px 28px rgba(17, 17, 17, 0.16);
+  --transition-fast: 150ms ease;
+  --transition-med: 220ms ease;
+}
+
+/* Referans ikea.com.tr icomoon ikon siniflari */
+.ikea-icon {
+  font-family: 'icomoon', sans-serif !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ikea-icon--store::before { content: '\e967'; }
+.ikea-icon--user::before { content: '\e97b'; }
+.ikea-icon--fav::before { content: '\e95f'; }
+.ikea-icon--fav-filled::before { content: '\e91f'; }
+.ikea-icon--basket::before { content: '\e902'; }
+.ikea-icon--add-basket::before { content: '\e96a'; }
+.ikea-icon--search::before { content: '\e98b'; }
+.ikea-icon--filter::before { content: '\e95b'; }
+.ikea-icon--arrow-right::before { content: '\e9af'; }
+.ikea-icon--chevron-right::before { content: '\e95e'; }
+.ikea-icon--chevron-left::before { content: '\e95e'; transform: scaleX(-1); }
+.ikea-icon--chevron-down::before { content: '\e914'; }
+.ikea-icon--close::before { content: '\e916'; }
+.ikea-icon--check::before { content: '\e98e'; }
+.ikea-icon--plus::before { content: '\e932'; }
+.ikea-icon--minus::before { content: '\e933'; }
+.ikea-icon--package::before { content: '\e94a'; }
+.ikea-icon--alert::before { content: '\e985'; }
+
+.ikea-icon-new {
+  font-family: 'icomoon-new', sans-serif !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ikea-icon-new--chevron-up::before { content: '\e95a'; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ikea-blue);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 3000;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-ikea-blue);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--ikea-max-width);
+  margin-inline: auto;
+  padding-left: var(--ikea-rail-left);
+  padding-right: var(--ikea-rail-right);
+}
+
+.section-block {
+  padding-block: var(--section-gap);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.375rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.section-subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-ink-secondary);
+  max-width: 78ch;
+}
+
+.price-text {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn-ikea-blue,
+.btn-ikea-dark,
+.btn-ikea-outline,
+.btn-ikea-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 200ms ease;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.btn-ikea-blue:active:not(:disabled),
+.btn-ikea-dark:active:not(:disabled),
+.btn-ikea-outline:active:not(:disabled),
+.btn-ikea-ghost:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-ikea-blue {
+  background-color: var(--color-ikea-blue);
+  color: var(--color-white);
+}
+
+.btn-ikea-blue:hover:not(:disabled) {
+  background-color: var(--color-ikea-blue-hover);
+}
+
+.btn-ikea-blue:disabled {
+  background-color: var(--color-surface);
+  color: var(--color-ink-muted);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+.btn-ikea-dark {
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.btn-ikea-dark:hover:not(:disabled) {
+  background-color: #2f2f2f;
+}
+
+.btn-ikea-outline {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.btn-ikea-outline:hover:not(:disabled) {
+  background-color: var(--color-surface);
+}
+
+.btn-ikea-ghost {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.btn-ikea-ghost:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: var(--radius-none);
+  color: var(--color-white);
+}
+
+.status-tag--new {
+  background-color: var(--color-new-tag);
+}
+
+.status-tag--discount {
+  background-color: var(--color-ikea-red);
+}
+
+.status-tag--out {
+  background-color: var(--color-ink-secondary);
+}
+
+.divider-line {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 0;
+}
+
+/* Referans ikea.com.tr resmi @keyframes animasyonlari (magiclick.ikea.min.css) */
+@keyframes ikeaPipLoader {
+  0%,
+  100% {
+    transform: translate(-50%, -140%);
+    animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+  }
+  40% {
+    transform: translate(-50%, 15%);
+    animation-timing-function: cubic-bezier(0, 0, 0, 1);
+  }
+}
+
+@keyframes ikeaRippleBefore {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  55% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes ikeaRippleAfter {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  55% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes ikeaFavPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.3);
+  }
+  65% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ikeaBadgeBump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ikeaSlideTextUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* IKEA sepete ekle butonu ziplama yukleyici noktasi (pip-btn-loader) */
+.ikea-btn-loader {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.ikea-btn-loader::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  animation: ikeaPipLoader 0.65s infinite;
+}
+
+.ikea-added-text {
+  display: inline-block;
+  animation: ikeaSlideTextUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Vue <Transition> siniflari: IKEA sol/sag cekmeceler, beyaz modal, arama aciliri ve bildirim */
+.ikea-drawer-left-enter-active,
+.ikea-drawer-left-leave-active,
+.ikea-drawer-right-enter-active,
+.ikea-drawer-right-leave-active {
+  transition: opacity 280ms ease;
+}
+
+.ikea-drawer-left-enter-active > aside,
+.ikea-drawer-left-leave-active > aside,
+.ikea-drawer-right-enter-active > aside,
+.ikea-drawer-right-leave-active > aside {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ikea-drawer-left-enter-from,
+.ikea-drawer-left-leave-to,
+.ikea-drawer-right-enter-from,
+.ikea-drawer-right-leave-to {
+  opacity: 0;
+}
+
+.ikea-drawer-left-enter-from > aside,
+.ikea-drawer-left-leave-to > aside {
+  transform: translateX(-100%);
+}
+
+.ikea-drawer-right-enter-from > aside,
+.ikea-drawer-right-leave-to > aside {
+  transform: translateX(100%);
+}
+
+.ikea-modal-enter-active,
+.ikea-modal-leave-active {
+  transition: opacity 240ms ease;
+}
+
+.ikea-modal-enter-active > .lightbox__modal,
+.ikea-modal-leave-active > .lightbox__modal {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+
+.ikea-modal-enter-from,
+.ikea-modal-leave-to {
+  opacity: 0;
+}
+
+.ikea-modal-enter-from > .lightbox__modal,
+.ikea-modal-leave-to > .lightbox__modal {
+  opacity: 0;
+  transform: scale(0.95) translateY(10px);
+}
+
+.ikea-dropdown-enter-active,
+.ikea-dropdown-leave-active {
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ikea-dropdown-enter-from,
+.ikea-dropdown-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.ikea-toast-enter-active,
+.ikea-toast-leave-active {
+  transition: opacity 260ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ikea-toast-enter-from,
+.ikea-toast-leave-to {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.ikea-fade-up-enter-active,
+.ikea-fade-up-leave-active {
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ikea-fade-up-enter-from,
+.ikea-fade-up-leave-to {
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Referans ikea.com.tr kirilim noktalari: 1199px, 991px, 767px */
+@media (max-width: 1199px) {
+  :root {
+    --ikea-rail-left: 20px;
+    --ikea-rail-right: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ikea-rail-left: 16px;
+    --ikea-rail-right: 16px;
+  }
+
+  .section-block {
+    padding-block: 1.75rem;
+  }
+
+  .section-header {
+    margin-bottom: 1rem;
+  }
+}
