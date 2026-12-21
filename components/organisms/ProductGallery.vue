@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 interface Props {
   images: string[]
@@ -144,13 +143,9 @@ onUnmounted(() => {
       </div>
 
       <div class="gallery-desktop__more">
-        <button
-          type="button"
-          class="btn-ikea-outline"
-          @click="openLightbox(activeIndex)"
-        >
+        <AppButton variant="outline" @click="openLightbox(activeIndex)">
           Daha fazla resim göster ({{ images.length }})
-        </button>
+        </AppButton>
       </div>
     </div>
 
@@ -187,7 +182,7 @@ onUnmounted(() => {
             aria-label="Önceki ürün görseli"
             @click="prevImage"
           >
-            <span class="ikea-icon ikea-icon--chevron-left" aria-hidden="true" />
+            <AppIcon name="chevron-left" />
           </button>
           <button
             type="button"
@@ -195,7 +190,7 @@ onUnmounted(() => {
             aria-label="Sonraki ürün görseli"
             @click="nextImage"
           >
-            <span class="ikea-icon ikea-icon--chevron-right" aria-hidden="true" />
+            <AppIcon name="chevron-right" />
           </button>
         </div>
       </div>
@@ -241,7 +236,7 @@ onUnmounted(() => {
               aria-label="Görsel penceresini kapat"
               @click="closeLightbox"
             >
-              <span class="ikea-icon ikea-icon--close" aria-hidden="true" />
+              <AppIcon name="close" />
             </button>
           </div>
 
@@ -253,7 +248,7 @@ onUnmounted(() => {
               aria-label="Önceki görsel"
               @click="prevImage"
             >
-              <span class="ikea-icon ikea-icon--chevron-left" aria-hidden="true" />
+              <AppIcon name="chevron-left" />
             </button>
 
             <div
@@ -284,7 +279,7 @@ onUnmounted(() => {
               aria-label="Sonraki görsel"
               @click="nextImage"
             >
-              <span class="ikea-icon ikea-icon--chevron-right" aria-hidden="true" />
+              <AppIcon name="chevron-right" />
             </button>
           </div>
 

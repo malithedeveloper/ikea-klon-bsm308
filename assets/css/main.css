@@ -696,3 +696,22 @@ button {
     padding: 1rem;
   }
 }
+
+/* Urun listesi olan sayfalarin ortak iskeleti */
+.listing-page {
+  padding-block: 1rem 4rem;
+}
+
+.listing-page__head {
+  margin-block: 1rem 1.75rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}

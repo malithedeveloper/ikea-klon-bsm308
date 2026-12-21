@@ -28,7 +28,13 @@ const emit = defineEmits<{
 
 <template>
   <div class="product-grid-wrapper">
-    <LoadingSpinner v-if="loading" label="Ürün listesi hazırlanıyor..." />
+    <div v-if="loading" class="product-grid" role="status" aria-label="Ürünler yükleniyor">
+      <div v-for="index in 8" :key="index" class="product-grid__skeleton">
+        <AppSkeleton ratio="1" />
+        <AppSkeleton width="60%" />
+        <AppSkeleton width="40%" />
+      </div>
+    </div>
 
     <EmptyState
       v-else-if="errorMessage"
@@ -83,5 +89,10 @@ const emit = defineEmits<{
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
+}
+
+.product-grid__skeleton {
+  display: grid;
+  gap: 0.6rem;
 }
 </style>

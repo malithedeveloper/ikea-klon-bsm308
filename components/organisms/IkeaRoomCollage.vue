@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
 import type { Product } from '~/types'
 
 interface HotspotTile {
@@ -109,9 +108,9 @@ onUnmounted(() => {
       <div class="room-collage__head">
         <h2 class="section-title">{{ title }}</h2>
         <p class="section-subtitle">{{ description }}</p>
-        <NuxtLink :to="ctaTo" class="btn-ikea-outline room-collage__cta">
+        <AppButton :to="ctaTo" variant="outline" class="room-collage__cta">
           {{ ctaLabel }}
-        </NuxtLink>
+        </AppButton>
       </div>
 
       <div class="collage-grid">
@@ -152,7 +151,7 @@ onUnmounted(() => {
                   >
                     %{{ getDiscountPercent(featuredProduct.price, featuredProduct.originalPrice) }} İndirim
                   </span>
-                  <span class="ikea-icon ikea-icon--chevron-right shoppable-tag__chevron" aria-hidden="true" />
+                  <AppIcon name="chevron-right" class="shoppable-tag__chevron" />
                 </div>
                 <strong class="shoppable-tag__title">{{ featuredProduct.series }}</strong>
                 <span class="shoppable-tag__desc">{{ featuredProduct.subtitle }}</span>
@@ -169,23 +168,22 @@ onUnmounted(() => {
                 </div>
               </NuxtLink>
 
-              <button
-                type="button"
-                class="btn-ikea-blue shoppable-tag__btn"
+              <AppButton
+                variant="blue" class="shoppable-tag__btn"
                 :class="{ 'shoppable-tag__btn--added': addingState[featuredProduct.id] === 'added' }"
                 :disabled="featuredProduct.stock <= 0"
                 @click.stop="handleQuickAdd(featuredProduct)"
               >
                 <span v-if="addingState[featuredProduct.id] === 'loading'" class="ikea-btn-loader" aria-hidden="true" />
                 <template v-else-if="addingState[featuredProduct.id] === 'added'">
-                  <span class="ikea-icon ikea-icon--check" aria-hidden="true" />
+                  <AppIcon name="check" />
                   <span class="ikea-added-text">Eklendi</span>
                 </template>
                 <template v-else>
-                  <span class="ikea-icon ikea-icon--add-basket" aria-hidden="true" />
+                  <AppIcon name="add-basket" />
                   <span>Sepete Ekle</span>
                 </template>
-              </button>
+              </AppButton>
             </div>
           </div>
 
@@ -214,23 +212,22 @@ onUnmounted(() => {
               </span>
             </NuxtLink>
 
-            <button
-              type="button"
-              class="btn-ikea-blue collage-callout__cart"
+            <AppButton
+              variant="blue" class="collage-callout__cart"
               :class="{ 'collage-callout__cart--added': addingState[featuredProduct.id] === 'added' }"
               :disabled="featuredProduct.stock <= 0"
               @click="handleQuickAdd(featuredProduct)"
             >
               <span v-if="addingState[featuredProduct.id] === 'loading'" class="ikea-btn-loader" aria-hidden="true" />
               <template v-else-if="addingState[featuredProduct.id] === 'added'">
-                <span class="ikea-icon ikea-icon--check" aria-hidden="true" />
+                <AppIcon name="check" />
                 <span class="ikea-added-text">Sepete Eklendi</span>
               </template>
               <template v-else>
-                <span class="ikea-icon ikea-icon--add-basket" aria-hidden="true" />
+                <AppIcon name="add-basket" />
                 <span>Sepete Ekle</span>
               </template>
-            </button>
+            </AppButton>
           </div>
         </div>
 
@@ -298,7 +295,7 @@ onUnmounted(() => {
                     >
                       %{{ getDiscountPercent(tile.product.price, tile.product.originalPrice) }} İndirim
                     </span>
-                    <span class="ikea-icon ikea-icon--chevron-right shoppable-tag__chevron" aria-hidden="true" />
+                    <AppIcon name="chevron-right" class="shoppable-tag__chevron" />
                   </div>
                   <strong class="shoppable-tag__title">{{ tile.product.series }}</strong>
                   <span class="shoppable-tag__desc">{{ tile.product.subtitle }}</span>
@@ -315,23 +312,22 @@ onUnmounted(() => {
                   </div>
                 </NuxtLink>
 
-                <button
-                  type="button"
-                  class="btn-ikea-blue shoppable-tag__btn"
+                <AppButton
+                  variant="blue" class="shoppable-tag__btn"
                   :class="{ 'shoppable-tag__btn--added': addingState[tile.product.id] === 'added' }"
                   :disabled="tile.product.stock <= 0"
                   @click.stop="handleQuickAdd(tile.product)"
                 >
                   <span v-if="addingState[tile.product.id] === 'loading'" class="ikea-btn-loader" aria-hidden="true" />
                   <template v-else-if="addingState[tile.product.id] === 'added'">
-                    <span class="ikea-icon ikea-icon--check" aria-hidden="true" />
+                    <AppIcon name="check" />
                     <span class="ikea-added-text">Eklendi</span>
                   </template>
                   <template v-else>
-                    <span class="ikea-icon ikea-icon--add-basket" aria-hidden="true" />
+                    <AppIcon name="add-basket" />
                     <span>Sepete Ekle</span>
                   </template>
-                </button>
+                </AppButton>
               </div>
             </div>
           </div>
@@ -382,7 +378,7 @@ onUnmounted(() => {
                     >
                       %{{ getDiscountPercent(tile.product.price, tile.product.originalPrice) }} İndirim
                     </span>
-                    <span class="ikea-icon ikea-icon--chevron-right shoppable-tag__chevron" aria-hidden="true" />
+                    <AppIcon name="chevron-right" class="shoppable-tag__chevron" />
                   </div>
                   <strong class="shoppable-tag__title">{{ tile.product.series }}</strong>
                   <span class="shoppable-tag__desc">{{ tile.product.subtitle }}</span>
@@ -399,23 +395,22 @@ onUnmounted(() => {
                   </div>
                 </NuxtLink>
 
-                <button
-                  type="button"
-                  class="btn-ikea-blue shoppable-tag__btn"
+                <AppButton
+                  variant="blue" class="shoppable-tag__btn"
                   :class="{ 'shoppable-tag__btn--added': addingState[tile.product.id] === 'added' }"
                   :disabled="tile.product.stock <= 0"
                   @click.stop="handleQuickAdd(tile.product)"
                 >
                   <span v-if="addingState[tile.product.id] === 'loading'" class="ikea-btn-loader" aria-hidden="true" />
                   <template v-else-if="addingState[tile.product.id] === 'added'">
-                    <span class="ikea-icon ikea-icon--check" aria-hidden="true" />
+                    <AppIcon name="check" />
                     <span class="ikea-added-text">Eklendi</span>
                   </template>
                   <template v-else>
-                    <span class="ikea-icon ikea-icon--add-basket" aria-hidden="true" />
+                    <AppIcon name="add-basket" />
                     <span>Sepete Ekle</span>
                   </template>
-                </button>
+                </AppButton>
               </div>
             </div>
           </div>

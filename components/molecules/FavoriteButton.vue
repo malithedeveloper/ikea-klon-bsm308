@@ -1,36 +1,17 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import type { Product } from '~/types'
-
 interface Props {
-  product: Product
+  active: boolean
+  productName: string
   bordered?: boolean
-  showLabel?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  bordered: false,
-  showLabel: false
-})
-
-const emit = defineEmits<{
-  toggle: [isNowFavorite: boolean]
-}>()
-
-const favoritesStore = useFavoritesStore()
-const active = computed(() => favoritesStore.isFavorite(props.product.id))
+withDefaults(defineProps<Props>(), { bordered: false })
+const emit = defineEmits<{ toggle: [] }>()
 const popping = ref(false)
 
 const handleClick = () => {
-  const nextState = favoritesStore.toggleFavorite(props.product)
-  popping.value = false
-  requestAnimationFrame(() => {
-    popping.value = true
-  })
-  setTimeout(() => {
-    popping.value = false
-  }, 360)
-  emit('toggle', nextState)
+  popping.value = true
+  emit('toggle')
 }
 </script>
 
@@ -40,22 +21,19 @@ const handleClick = () => {
     class="fav-btn"
     :class="{
       'fav-btn--active': active,
-      'fav-btn--bordered': bordered,
-      'fav-btn--with-label': showLabel
+      'fav-btn--bordered': bordered
     }"
     :aria-pressed="active"
-    :aria-label="active ? `${product.name} favorilerden çıkar` : `${product.name} favorilere ekle`"
+    :aria-label="active ? `${productName} favorilerden çıkar` : `${productName} favorilere ekle`"
     :title="active ? 'Favorilerden çıkar' : 'Favorilere ekle'"
     @click.stop="handleClick"
   >
-    <span
-      class="ikea-icon fav-btn__glyph"
-      :class="[active ? 'ikea-icon--fav-filled' : 'ikea-icon--fav', { 'fav-btn__glyph--pop': popping }]"
-      aria-hidden="true"
+    <AppIcon
+      :name="active ? 'fav-filled' : 'fav'"
+      class="fav-btn__glyph"
+      :class="{ 'fav-btn__glyph--pop': popping }"
+      @animationend="popping = false"
     />
-    <span v-if="showLabel" class="fav-btn__label">
-      {{ active ? 'Favorilerde' : 'Favorilere Ekle' }}
-    </span>
   </button>
 </template>
 
@@ -92,11 +70,6 @@ const handleClick = () => {
   background-color: var(--color-bg);
 }
 
-.fav-btn--with-label {
-  padding-inline: 1.15rem;
-  border-radius: var(--radius-pill);
-}
-
 .fav-btn--active {
   color: var(--color-ikea-red);
 }
@@ -112,10 +85,5 @@ const handleClick = () => {
 
 .fav-btn__glyph--pop {
   animation: ikeaFavPop 340ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.fav-btn__label {
-  font-size: 0.875rem;
-  font-weight: 700;
 }
 </style>

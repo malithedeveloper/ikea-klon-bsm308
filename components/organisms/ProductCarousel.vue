@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
 import type { Product } from '~/types'
 
 interface Props {
@@ -56,13 +55,9 @@ onUnmounted(() => {
       </div>
 
       <div class="carousel-controls">
-        <NuxtLink
-          v-if="viewAllLabel && viewAllTo"
-          :to="viewAllTo"
-          class="btn-ikea-outline carousel-view-all"
-        >
+        <AppButton v-if="viewAllLabel && viewAllTo" :to="viewAllTo" variant="outline" class="carousel-view-all">
           {{ viewAllLabel }}
-        </NuxtLink>
+        </AppButton>
 
         <div class="carousel-nav-group">
           <button
@@ -72,7 +67,7 @@ onUnmounted(() => {
             :aria-label="`${title}: önceki ürünler`"
             @click="scrollByDirection(-1)"
           >
-            <span class="ikea-icon ikea-icon--chevron-left" aria-hidden="true" />
+            <AppIcon name="chevron-left" />
           </button>
           <button
             type="button"
@@ -81,7 +76,7 @@ onUnmounted(() => {
             :aria-label="`${title}: sonraki ürünler`"
             @click="scrollByDirection(1)"
           >
-            <span class="ikea-icon ikea-icon--chevron-right" aria-hidden="true" />
+            <AppIcon name="chevron-right" />
           </button>
         </div>
       </div>
@@ -96,7 +91,7 @@ onUnmounted(() => {
         :aria-label="`${title}: sola kaydır`"
         @click="scrollByDirection(-1)"
       >
-        <span class="ikea-icon ikea-icon--chevron-left" aria-hidden="true" />
+        <AppIcon name="chevron-left" />
       </button>
 
       <div
@@ -121,7 +116,7 @@ onUnmounted(() => {
         :aria-label="`${title}: sağa kaydır`"
         @click="scrollByDirection(1)"
       >
-        <span class="ikea-icon ikea-icon--chevron-right" aria-hidden="true" />
+        <AppIcon name="chevron-right" />
       </button>
     </div>
 

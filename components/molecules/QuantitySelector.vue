@@ -38,7 +38,7 @@ const increment = () => {
       aria-label="Adedi azalt"
       @click="decrement"
     >
-      <span class="ikea-icon ikea-icon--minus" aria-hidden="true" />
+      <AppIcon name="minus" />
     </button>
     <span class="qty-selector__value price-text" aria-live="polite">
       {{ modelValue }}
@@ -50,7 +50,7 @@ const increment = () => {
       aria-label="Adedi artır"
       @click="increment"
     >
-      <span class="ikea-icon ikea-icon--plus" aria-hidden="true" />
+      <AppIcon name="plus" />
     </button>
   </div>
 </template>

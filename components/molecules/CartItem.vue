@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { CartItem } from '~/types'
 
 interface Props {
@@ -12,8 +11,6 @@ const emit = defineEmits<{
   updateQuantity: [quantity: number]
   remove: []
 }>()
-
-const { formatPrice } = useCurrency()
 
 const lineTotal = computed(() => props.item.price * props.item.quantity)
 const lineOriginalTotal = computed(() =>
@@ -44,16 +41,8 @@ const lineOriginalTotal = computed(() =>
         </div>
 
         <div class="cart-row__price-col">
-          <span class="cart-row__total price-text">{{ formatPrice(lineTotal) }}</span>
-          <span
-            v-if="lineOriginalTotal && lineOriginalTotal > lineTotal"
-            class="cart-row__old-price price-text"
-          >
-            {{ formatPrice(lineOriginalTotal) }}
-          </span>
-          <span v-if="item.quantity > 1" class="cart-row__unit price-text">
-            Birim: {{ formatPrice(item.price) }}
-          </span>
+          <ProductPrice :price="lineTotal" :original-price="lineOriginalTotal" />
+          <span v-if="item.quantity > 1" class="cart-row__unit">Birim: <AppPrice :value="item.price" /></span>
         </div>
       </div>
 

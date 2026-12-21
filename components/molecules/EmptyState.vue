@@ -25,10 +25,7 @@ const emit = defineEmits<{
     :role="variant === 'error' ? 'alert' : 'status'"
   >
     <div class="empty-state__icon" aria-hidden="true">
-      <span
-        class="ikea-icon"
-        :class="variant === 'error' ? 'ikea-icon--alert' : 'ikea-icon--package'"
-      />
+      <AppIcon :name="variant === 'error' ? 'alert' : 'package'" />
     </div>
 
     <h2 class="empty-state__title">{{ title }}</h2>
@@ -36,21 +33,12 @@ const emit = defineEmits<{
 
     <div class="empty-state__actions">
       <slot name="actions">
-        <NuxtLink
-          v-if="actionLabel && actionTo"
-          :to="actionTo"
-          class="btn-ikea-dark"
-        >
+        <AppButton v-if="actionLabel && actionTo" :to="actionTo" variant="dark">
           {{ actionLabel }}
-        </NuxtLink>
-        <button
-          v-else-if="actionLabel"
-          type="button"
-          class="btn-ikea-dark"
-          @click="emit('action')"
-        >
+        </AppButton>
+        <AppButton v-else-if="actionLabel" variant="dark" @click="emit('action')">
           {{ actionLabel }}
-        </button>
+        </AppButton>
       </slot>
     </div>
   </div>

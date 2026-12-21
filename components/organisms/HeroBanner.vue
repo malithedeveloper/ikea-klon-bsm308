@@ -1,89 +1,41 @@
 <script setup lang="ts">
-// Referans ikea.com.tr ana sayfa 3 sutunlu asimetrik kampanya afisi (birebir gorsel oranlari).
+import type { Banner, BannerSlot } from '~/types'
+
+const props = defineProps<{ banners: Banner[] }>()
+const inSlot = (slot: BannerSlot) => props.banners.filter((banner) => banner.slot === slot)
 </script>
 
 <template>
   <section class="hero-section" aria-labelledby="home-greeting-heading">
     <div class="container">
-      <h1 id="home-greeting-heading" class="hero-greeting">
-        Hej! IKEA Türkiye'ye hoş geldiniz
-      </h1>
+      <h1 id="home-greeting-heading" class="hero-greeting">Hej! IKEA Türkiye'ye hoş geldiniz</h1>
 
       <div class="hero-mosaic">
-        <!-- Sol ana kampanya afisi (1667x1942 orijinal oran) -->
-        <NuxtLink
-          to="/urunler?discounted=true"
-          class="hero-banner hero-banner--main"
-          aria-label="Hediye Çeki Fırsatı: 500 TL hediye çeki kampanyalı ürünleri inceleyin"
-        >
-          <img
-            src="/ikea-assets/home/hero-hediye-ceki.jpg"
-            alt="HEDİYE ÇEKİ FIRSATI! IKEA Aile ile her 2.000 TL'lik seçili dekorasyon alışverişinize 500TL Hediye çeki"
-            class="hero-banner__img"
-            width="1667"
-            height="1942"
-          >
+        <NuxtLink v-for="banner in inSlot('main')" :key="banner.id" :to="banner.to" class="hero-banner hero-banner--main">
+          <img :src="banner.image" :alt="banner.alt" class="hero-banner__img" width="1667" height="1942" fetchpriority="high">
         </NuxtLink>
 
-        <!-- Orta sutun: BESTA %20 indirim (ust) + IKEA Aile Fiyati (alt) -->
         <div class="hero-col hero-col--mid">
           <NuxtLink
-            to="/kategori/dolaplar"
-            class="hero-banner hero-banner--tall"
-            aria-label="BESTÅ TV ünitesi ve dolap sistemlerinde %20 indirim fırsatı"
+            v-for="(banner, index) in inSlot('side')"
+            :key="banner.id"
+            :to="banner.to"
+            class="hero-banner"
+            :class="index === 0 ? 'hero-banner--tall' : 'hero-banner--square'"
           >
-            <img
-              src="/ikea-assets/home/hero-besta.jpg"
-              alt="BESTÅ TV ünitesi ve dolap sistemlerinde %20 indirim fırsatı"
-              class="hero-banner__img"
-              width="833"
-              height="1146"
-            >
-          </NuxtLink>
-
-          <NuxtLink
-            to="/kategori/koltuklar"
-            class="hero-banner hero-banner--square"
-            aria-label="IKEA Aile Fiyatı ürünlerini inceleyin"
-          >
-            <img
-              src="/ikea-assets/home/hero-ikea-aile.jpg"
-              alt="IKEA Aile Fiyatı - Ürünleri inceleyin"
-              class="hero-banner__img"
-              width="833"
-              height="833"
-            >
+            <img :src="banner.image" :alt="banner.alt" class="hero-banner__img" width="833" height="833">
           </NuxtLink>
         </div>
 
-        <!-- Sag sutun: Yilbasi urunleri (ust) + Isvec gida (alt) -->
         <div class="hero-col hero-col--right">
           <NuxtLink
-            to="/kategori/ev-dekorasyonu"
-            class="hero-banner hero-banner--square"
-            aria-label="Yılbaşı ürünlerini keşfedin"
+            v-for="(banner, index) in inSlot('bottom')"
+            :key="banner.id"
+            :to="banner.to"
+            class="hero-banner"
+            :class="index === 0 ? 'hero-banner--square' : 'hero-banner--tall'"
           >
-            <img
-              src="/ikea-assets/home/hero-yilbasi.jpg"
-              alt="Yılbaşı ürünlerini keşfedin"
-              class="hero-banner__img"
-              width="833"
-              height="833"
-            >
-          </NuxtLink>
-
-          <NuxtLink
-            to="/kategori/mutfak-urunleri"
-            class="hero-banner hero-banner--tall"
-            aria-label="İsveç gıda yeni yıl ve mutfak ürünleri"
-          >
-            <img
-              src="/ikea-assets/home/hero-isvec-gida.jpg"
-              alt="İsveç gıda yeni yıl ürünleri"
-              class="hero-banner__img"
-              width="833"
-              height="1146"
-            >
+            <img :src="banner.image" :alt="banner.alt" class="hero-banner__img" width="833" height="833">
           </NuxtLink>
         </div>
       </div>

@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import type { Category, ProductColor, ProductFilterState, SortOption } from '~/types'
+import type { Category, PriceRange, ProductColor, ProductFilterState } from '~/types'
 
 interface Props {
   filters: ProductFilterState
   availableColors: ProductColor[]
   categories?: Category[]
   showCategoryFilter?: boolean
-  priceBounds?: { min: number; max: number }
+  priceBounds?: PriceRange
   totalResults: number
   activeFilterCount: number
 }
@@ -50,13 +49,18 @@ const toggleSection = (section: DrawerSection) => {
   openSection.value = openSection.value === section ? null : section
 }
 
+// type="number" alanlarda v-model degeri sayiya cevirebilir; bu yuzden once metne donusturulur.
+const parsePrice = (raw: string): number | null => {
+  const text = String(raw).trim()
+  const value = Number(text)
+  return text && Number.isFinite(value) && value >= 0 ? value : null
+}
+
 const applyPriceRange = () => {
-  const minVal = localMinPrice.value.trim() ? Number(localMinPrice.value) : null
-  const maxVal = localMaxPrice.value.trim() ? Number(localMaxPrice.value) : null
-  emit('update', {
-    minPrice: minVal !== null && Number.isFinite(minVal) && minVal >= 0 ? minVal : null,
-    maxPrice: maxVal !== null && Number.isFinite(maxVal) && maxVal >= 0 ? maxVal : null
-  })
+  const min = parsePrice(localMinPrice.value)
+  const max = parsePrice(localMaxPrice.value)
+  const reversed = min !== null && max !== null && min > max
+  emit('update', { minPrice: reversed ? max : min, maxPrice: reversed ? min : max })
 }
 
 const toggleColor = (colorName: string) => {
@@ -65,22 +69,13 @@ const toggleColor = (colorName: string) => {
   })
 }
 
-const handleSortUpdate = (sort: SortOption) => {
-  emit('update', { sort })
-}
-
-const handleCategoryChange = (slug: string) => {
-  emit('update', { category: slug })
-}
-
-const sortOptions: { value: SortOption; label: string }[] = [
-  { value: 'featured', label: 'Öne Çıkanlar' },
-  { value: 'price-asc', label: 'Fiyat: Düşükten Yükseğe' },
-  { value: 'price-desc', label: 'Fiyat: Yüksekten Düşüğe' },
-  { value: 'name-asc', label: 'Ürün Adı: A-Z' },
-  { value: 'name-desc', label: 'Ürün Adı: Z-A' },
-  { value: 'newest', label: 'En Yeni Ürünler' }
-]
+const categoryOptions = computed(() => [
+  { slug: '', label: 'Tüm Kategoriler' },
+  ...props.categories.map((category) => ({
+    slug: category.slug,
+    label: `${category.name} (${category.productCount ?? 0})`
+  }))
+])
 
 const activeChips = computed(() => {
   const chips: { key: string; label: string; clear: () => void }[] = []
@@ -139,19 +134,6 @@ const activeChips = computed(() => {
   return chips
 })
 
-const handleKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Escape' && drawerOpen.value) {
-    drawerOpen.value = false
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown)
-})
 </script>
 
 <template>
@@ -166,7 +148,7 @@ onUnmounted(() => {
           @click="openFilterDrawer('sort')"
         >
           <span>Sıralama</span>
-          <span class="ikea-icon ikea-icon--chevron-down pill-chevron" :class="{ 'pill-chevron--open': drawerOpen && openSection === 'sort' }" aria-hidden="true" />
+          <AppIcon name="chevron-down" class="pill-chevron" :class="{ 'pill-chevron--open': drawerOpen && openSection === 'sort' }" />
         </button>
 
         <button
@@ -176,7 +158,7 @@ onUnmounted(() => {
           @click="openFilterDrawer('color')"
         >
           <span>Renk</span>
-          <span class="ikea-icon ikea-icon--chevron-down pill-chevron" :class="{ 'pill-chevron--open': drawerOpen && openSection === 'color' }" aria-hidden="true" />
+          <AppIcon name="chevron-down" class="pill-chevron" :class="{ 'pill-chevron--open': drawerOpen && openSection === 'color' }" />
         </button>
 
         <button
@@ -186,7 +168,7 @@ onUnmounted(() => {
           @click="openFilterDrawer('price')"
         >
           <span>Fiyat</span>
-          <span class="ikea-icon ikea-icon--chevron-down pill-chevron" :class="{ 'pill-chevron--open': drawerOpen && openSection === 'price' }" aria-hidden="true" />
+          <AppIcon name="chevron-down" class="pill-chevron" :class="{ 'pill-chevron--open': drawerOpen && openSection === 'price' }" />
         </button>
 
         <button
@@ -207,7 +189,7 @@ onUnmounted(() => {
           @click="openFilterDrawer('category')"
         >
           <span>Kategori</span>
-          <span class="ikea-icon ikea-icon--chevron-down pill-chevron" :class="{ 'pill-chevron--open': drawerOpen && openSection === 'category' }" aria-hidden="true" />
+          <AppIcon name="chevron-down" class="pill-chevron" :class="{ 'pill-chevron--open': drawerOpen && openSection === 'category' }" />
         </button>
 
         <button
@@ -219,7 +201,7 @@ onUnmounted(() => {
           @click="openFilterDrawer('sort')"
         >
           <span>Tüm Filtreler</span>
-          <span class="ikea-icon ikea-icon--filter" aria-hidden="true" />
+          <AppIcon name="filter" />
           <span v-if="activeFilterCount > 0" class="ikea-pill__count">{{ activeFilterCount }}</span>
         </button>
 
@@ -264,266 +246,183 @@ onUnmounted(() => {
     </div>
 
     <!-- Referans ikea.com.tr sagdan kayarak acilan "Filtrele ve Sirala" cekmecesi -->
-    <Teleport to="body">
-      <Transition name="ikea-drawer-right">
-        <div
-          v-if="drawerOpen"
-          id="ikea-filter-drawer"
-          class="filter-drawer-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="filter-drawer-heading"
-          @click.self="drawerOpen = false"
+    <BaseDialog :open="drawerOpen" title="Filtrele ve Sırala" @close="drawerOpen = false">
+      <!-- Siralama -->
+      <div class="drawer-acc" :class="{ 'drawer-acc--open': openSection === 'sort' }">
+        <button
+          type="button"
+          class="drawer-acc__trigger"
+          :aria-expanded="openSection === 'sort'"
+          @click="toggleSection('sort')"
         >
-          <aside class="filter-drawer">
-            <div class="filter-drawer__head">
-              <h2 id="filter-drawer-heading" class="filter-drawer__title">Filtrele ve Sırala</h2>
-              <button
-                type="button"
-                class="filter-drawer__close"
-                aria-label="Filtre panelini kapat"
-                @click="drawerOpen = false"
-              >
-                <span class="ikea-icon ikea-icon--close" aria-hidden="true" />
-              </button>
+          <span>Sıralama</span>
+          <AppIcon name="chevron-down" class="drawer-acc__chevron" />
+        </button>
+        <div class="drawer-acc__collapse">
+          <div class="drawer-acc__inner">
+            <div class="drawer-acc__content">
+              <ProductSort :model-value="filters.sort" @update:model-value="emit('update', { sort: $event })" />
             </div>
-
-            <div class="filter-drawer__body">
-              <!-- Siralama -->
-              <div class="drawer-acc" :class="{ 'drawer-acc--open': openSection === 'sort' }">
-                <button
-                  type="button"
-                  class="drawer-acc__trigger"
-                  :aria-expanded="openSection === 'sort'"
-                  @click="toggleSection('sort')"
-                >
-                  <span>Sıralama</span>
-                  <span class="ikea-icon ikea-icon--chevron-down drawer-acc__chevron" aria-hidden="true" />
-                </button>
-                <div class="drawer-acc__collapse">
-                  <div class="drawer-acc__inner">
-                    <div class="drawer-acc__content">
-                      <ProductSort :model-value="filters.sort" @update:model-value="handleSortUpdate" />
-                      <div class="radio-list">
-                        <label
-                          v-for="opt in sortOptions"
-                          :key="opt.value"
-                          class="radio-item"
-                        >
-                          <input
-                            type="radio"
-                            name="ikea-sort-radio"
-                            :value="opt.value"
-                            :checked="filters.sort === opt.value"
-                            @change="handleSortUpdate(opt.value)"
-                          >
-                          <span>{{ opt.label }}</span>
-                        </label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Renk -->
-              <div class="drawer-acc" :class="{ 'drawer-acc--open': openSection === 'color' }">
-                <button
-                  type="button"
-                  class="drawer-acc__trigger"
-                  :aria-expanded="openSection === 'color'"
-                  @click="toggleSection('color')"
-                >
-                  <span>Renk</span>
-                  <span class="ikea-icon ikea-icon--chevron-down drawer-acc__chevron" aria-hidden="true" />
-                </button>
-                <div class="drawer-acc__collapse">
-                  <div class="drawer-acc__inner">
-                    <div class="drawer-acc__content">
-                      <div class="color-filter-list">
-                        <button
-                          v-for="color in availableColors"
-                          :key="color.name"
-                          type="button"
-                          class="color-chip"
-                          :class="{ 'color-chip--selected': filters.color === color.name }"
-                          :aria-pressed="filters.color === color.name"
-                          @click="toggleColor(color.name)"
-                        >
-                          <span class="color-chip__dot" :style="{ backgroundColor: color.hex }" />
-                          <span>{{ color.name }}</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Fiyat -->
-              <div class="drawer-acc" :class="{ 'drawer-acc--open': openSection === 'price' }">
-                <button
-                  type="button"
-                  class="drawer-acc__trigger"
-                  :aria-expanded="openSection === 'price'"
-                  @click="toggleSection('price')"
-                >
-                  <span>Fiyat</span>
-                  <span class="ikea-icon ikea-icon--chevron-down drawer-acc__chevron" aria-hidden="true" />
-                </button>
-                <div class="drawer-acc__collapse">
-                  <div class="drawer-acc__inner">
-                    <div class="drawer-acc__content">
-                      <p class="price-bounds-note">
-                        Katalog aralığı: {{ formatPrice(priceBounds.min) }} / {{ formatPrice(priceBounds.max) }}
-                      </p>
-                      <div class="price-inputs">
-                        <div class="price-field">
-                          <label for="drawer-min-price">Min. ₺</label>
-                          <input
-                            id="drawer-min-price"
-                            v-model="localMinPrice"
-                            type="number"
-                            min="0"
-                            step="100"
-                            placeholder="Örn. 1000"
-                            class="drawer-input"
-                            @keyup.enter="applyPriceRange"
-                          >
-                        </div>
-                        <div class="price-field">
-                          <label for="drawer-max-price">Maks. ₺</label>
-                          <input
-                            id="drawer-max-price"
-                            v-model="localMaxPrice"
-                            type="number"
-                            min="0"
-                            step="100"
-                            placeholder="Örn. 20000"
-                            class="drawer-input"
-                            @keyup.enter="applyPriceRange"
-                          >
-                        </div>
-                      </div>
-                      <button type="button" class="btn-ikea-outline price-apply" @click="applyPriceRange">
-                        Fiyat Aralığını Uygula
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stok ve Kampanya -->
-              <div class="drawer-acc" :class="{ 'drawer-acc--open': openSection === 'stock' }">
-                <button
-                  type="button"
-                  class="drawer-acc__trigger"
-                  :aria-expanded="openSection === 'stock'"
-                  @click="toggleSection('stock')"
-                >
-                  <span>Stok ve Fırsat Durumu</span>
-                  <span class="ikea-icon ikea-icon--chevron-down drawer-acc__chevron" aria-hidden="true" />
-                </button>
-                <div class="drawer-acc__collapse">
-                  <div class="drawer-acc__inner">
-                    <div class="drawer-acc__content">
-                      <label class="check-row">
-                        <input
-                          type="checkbox"
-                          :checked="filters.inStockOnly"
-                          @change="emit('update', { inStockOnly: ($event.target as HTMLInputElement).checked })"
-                        >
-                        <span>Yalnızca stokta olan ürünleri göster</span>
-                      </label>
-                      <label class="check-row">
-                        <input
-                          type="checkbox"
-                          :checked="filters.discountedOnly"
-                          @change="emit('update', { discountedOnly: ($event.target as HTMLInputElement).checked })"
-                        >
-                        <span>Yalnızca indirimli ürünleri göster</span>
-                      </label>
-                      <label class="check-row">
-                        <input
-                          type="checkbox"
-                          :checked="filters.newOnly"
-                          @change="emit('update', { newOnly: ($event.target as HTMLInputElement).checked })"
-                        >
-                        <span>Yalnızca yeni ürünleri göster</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Kategori (tum urunler sayfasinda) -->
-              <div
-                v-if="showCategoryFilter && categories.length > 0"
-                class="drawer-acc"
-                :class="{ 'drawer-acc--open': openSection === 'category' }"
-              >
-                <button
-                  type="button"
-                  class="drawer-acc__trigger"
-                  :aria-expanded="openSection === 'category'"
-                  @click="toggleSection('category')"
-                >
-                  <span>Kategori</span>
-                  <span class="ikea-icon ikea-icon--chevron-down drawer-acc__chevron" aria-hidden="true" />
-                </button>
-                <div class="drawer-acc__collapse">
-                  <div class="drawer-acc__inner">
-                    <div class="drawer-acc__content">
-                      <div class="radio-list">
-                        <label class="radio-item">
-                          <input
-                            type="radio"
-                            name="ikea-cat-radio"
-                            value=""
-                            :checked="!filters.category"
-                            @change="handleCategoryChange('')"
-                          >
-                          <span>Tüm Kategoriler</span>
-                        </label>
-                        <label
-                          v-for="cat in categories"
-                          :key="cat.slug"
-                          class="radio-item"
-                        >
-                          <input
-                            type="radio"
-                            name="ikea-cat-radio"
-                            :value="cat.slug"
-                            :checked="filters.category === cat.slug"
-                            @change="handleCategoryChange(cat.slug)"
-                          >
-                          <span>{{ cat.name }} ({{ cat.productCount ?? 0 }})</span>
-                        </label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="filter-drawer__footer">
-              <button
-                type="button"
-                class="btn-ikea-ghost filter-drawer__foot-btn"
-                @click="emit('reset')"
-              >
-                Filtreleri Temizle
-              </button>
-              <button
-                type="button"
-                class="btn-ikea-dark filter-drawer__foot-btn"
-                @click="drawerOpen = false"
-              >
-                Görüntüle ({{ totalResults }})
-              </button>
-            </div>
-          </aside>
+          </div>
         </div>
-      </Transition>
-    </Teleport>
+      </div>
+
+      <!-- Renk -->
+      <div class="drawer-acc" :class="{ 'drawer-acc--open': openSection === 'color' }">
+        <button
+          type="button"
+          class="drawer-acc__trigger"
+          :aria-expanded="openSection === 'color'"
+          @click="toggleSection('color')"
+        >
+          <span>Renk</span>
+          <AppIcon name="chevron-down" class="drawer-acc__chevron" />
+        </button>
+        <div class="drawer-acc__collapse">
+          <div class="drawer-acc__inner">
+            <div class="drawer-acc__content">
+              <div class="color-filter-list">
+                <button
+                  v-for="color in availableColors"
+                  :key="color.name"
+                  type="button"
+                  class="color-chip"
+                  :class="{ 'color-chip--selected': filters.color === color.name }"
+                  :aria-pressed="filters.color === color.name"
+                  @click="toggleColor(color.name)"
+                >
+                  <ColorSwatch :hex="color.hex" :size="14" />
+                  <span>{{ color.name }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fiyat -->
+      <div class="drawer-acc" :class="{ 'drawer-acc--open': openSection === 'price' }">
+        <button
+          type="button"
+          class="drawer-acc__trigger"
+          :aria-expanded="openSection === 'price'"
+          @click="toggleSection('price')"
+        >
+          <span>Fiyat</span>
+          <AppIcon name="chevron-down" class="drawer-acc__chevron" />
+        </button>
+        <div class="drawer-acc__collapse">
+          <div class="drawer-acc__inner">
+            <div class="drawer-acc__content">
+              <p class="price-bounds-note">
+                Katalog aralığı: {{ formatPrice(priceBounds.min) }} / {{ formatPrice(priceBounds.max) }}
+              </p>
+              <div class="price-inputs">
+                <div class="price-field">
+                  <label for="drawer-min-price">Min. ₺</label>
+                  <input
+                    id="drawer-min-price"
+                    v-model="localMinPrice"
+                    type="number"
+                    min="0"
+                    step="100"
+                    placeholder="Örn. 1000"
+                    class="drawer-input"
+                    @keyup.enter="applyPriceRange"
+                  >
+                </div>
+                <div class="price-field">
+                  <label for="drawer-max-price">Maks. ₺</label>
+                  <input
+                    id="drawer-max-price"
+                    v-model="localMaxPrice"
+                    type="number"
+                    min="0"
+                    step="100"
+                    placeholder="Örn. 20000"
+                    class="drawer-input"
+                    @keyup.enter="applyPriceRange"
+                  >
+                </div>
+              </div>
+              <AppButton variant="outline" class="price-apply" @click="applyPriceRange">
+                Fiyat Aralığını Uygula
+              </AppButton>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stok ve Kampanya -->
+      <div class="drawer-acc" :class="{ 'drawer-acc--open': openSection === 'stock' }">
+        <button
+          type="button"
+          class="drawer-acc__trigger"
+          :aria-expanded="openSection === 'stock'"
+          @click="toggleSection('stock')"
+        >
+          <span>Stok ve Fırsat Durumu</span>
+          <AppIcon name="chevron-down" class="drawer-acc__chevron" />
+        </button>
+        <div class="drawer-acc__collapse">
+          <div class="drawer-acc__inner">
+            <div class="drawer-acc__content">
+              <AppCheckbox :model-value="filters.inStockOnly" @update:model-value="emit('update', { inStockOnly: $event })">
+                Yalnızca stokta olan ürünleri göster
+              </AppCheckbox>
+              <AppCheckbox :model-value="filters.discountedOnly" @update:model-value="emit('update', { discountedOnly: $event })">
+                Yalnızca indirimli ürünleri göster
+              </AppCheckbox>
+              <AppCheckbox :model-value="filters.newOnly" @update:model-value="emit('update', { newOnly: $event })">
+                Yalnızca yeni ürünleri göster
+              </AppCheckbox>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategori (tum urunler sayfasinda) -->
+      <div
+        v-if="showCategoryFilter && categories.length > 0"
+        class="drawer-acc"
+        :class="{ 'drawer-acc--open': openSection === 'category' }"
+      >
+        <button
+          type="button"
+          class="drawer-acc__trigger"
+          :aria-expanded="openSection === 'category'"
+          @click="toggleSection('category')"
+        >
+          <span>Kategori</span>
+          <AppIcon name="chevron-down" class="drawer-acc__chevron" />
+        </button>
+        <div class="drawer-acc__collapse">
+          <div class="drawer-acc__inner">
+            <div class="drawer-acc__content">
+              <div class="radio-list">
+                <AppRadio
+                  v-for="option in categoryOptions"
+                  :key="option.slug"
+                  :model-value="filters.category"
+                  name="category-filter"
+                  :value="option.slug"
+                  @update:model-value="emit('update', { category: $event })"
+                >
+                  {{ option.label }}
+                </AppRadio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <template #footer>
+        <div class="filter-drawer__footer">
+          <AppButton variant="ghost" @click="emit('reset')">Filtreleri Temizle</AppButton>
+          <AppButton variant="dark" @click="drawerOpen = false">Görüntüle ({{ totalResults }})</AppButton>
+        </div>
+      </template>
+    </BaseDialog>
   </section>
 </template>
 
@@ -702,64 +601,6 @@ onUnmounted(() => {
   font-weight: 600;
 }
 
-.filter-drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2700;
-  background-color: rgba(17, 17, 17, 0.45);
-  display: flex;
-  justify-content: flex-end;
-}
-
-.filter-drawer {
-  width: min(460px, 94vw);
-  height: 100%;
-  background-color: var(--color-bg);
-  display: flex;
-  flex-direction: column;
-}
-
-.filter-drawer__head {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.35rem 2rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.filter-drawer__title {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-ink);
-}
-
-.filter-drawer__close {
-  position: absolute;
-  right: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  font-size: 1.1rem;
-  color: var(--color-ink);
-  transition: background-color 180ms ease;
-}
-
-.filter-drawer__close:hover {
-  background-color: var(--color-surface);
-}
-
-.filter-drawer__body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0 2rem 1.5rem;
-}
-
 .drawer-acc {
   border-bottom: 1px solid var(--color-border);
 }
@@ -792,12 +633,14 @@ onUnmounted(() => {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
+  visibility: hidden;
   transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
 }
 
 .drawer-acc--open .drawer-acc__collapse {
   grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
 }
 
 .drawer-acc__inner {
@@ -815,17 +658,6 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-}
-
-.radio-item,
-.check-row {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 40px;
-  font-size: 0.875rem;
-  color: var(--color-ink);
-  cursor: pointer;
 }
 
 .color-filter-list {
@@ -852,13 +684,6 @@ onUnmounted(() => {
   border-color: var(--color-ink);
   background-color: var(--color-ink);
   color: var(--color-white);
-}
-
-.color-chip__dot {
-  width: 14px;
-  height: 14px;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(17, 17, 17, 0.35);
 }
 
 .price-bounds-note {
@@ -900,12 +725,5 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem;
-  padding: 1.15rem 1.75rem;
-  border-top: 1px solid var(--color-border);
-  background-color: var(--color-bg);
-}
-
-.filter-drawer__foot-btn {
-  min-height: 48px;
 }
 </style>
