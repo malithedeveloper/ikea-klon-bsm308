@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "slug": "koltuklar",
+    "name": "Koltuklar",
+    "shortTitle": "Koltuk ve Kanepeler",
+    "description": "Oturma odasının merkezinde uzun süre rahat oturum sunan üçlü kanepeler, köşe takımları ve tekli berjerler. Çıkarılabilir kılıf seçenekleri ve farklı kumaş dokularıyla yaşam alanınıza uyum sağlar.",
+    "image": "/images/catalog/sofa-01.jpg",
+    "bannerImage": "/images/catalog/decor-11.jpg"
+  },
+  {
+    "id": 2,
+    "slug": "masalar",
+    "name": "Masalar",
+    "shortTitle": "Yemek ve Çalışma Masaları",
+    "description": "Aile sofralarına uygun masif ahşap yemek masaları, evden çalışma düzeni için geniş çalışma masaları ve oturma odası sehpaları.",
+    "image": "/images/catalog/table-02.jpg",
+    "bannerImage": "/images/catalog/table-03.jpg"
+  },
+  {
+    "id": 3,
+    "slug": "sandalyeler",
+    "name": "Sandalyeler",
+    "shortTitle": "Sandalyeler ve Tabureler",
+    "description": "Yemek masası sandalyeleri, bel destekli döner çalışma koltukları, mutfak bar tabureleri ve dinlenme koltukları.",
+    "image": "/images/catalog/chair-05.jpg",
+    "bannerImage": "/images/catalog/chair-08.jpg"
+  },
+  {
+    "id": 4,
+    "slug": "yataklar",
+    "name": "Yataklar",
+    "shortTitle": "Karyola ve Yataklar",
+    "description": "Çift kişilik karyolalar, bazalı depolama çözümleri, tek kişilik yatak çerçeveleri ve doğal dokulu nevresim takımları.",
+    "image": "/images/catalog/bed-01.jpg",
+    "bannerImage": "/images/catalog/bed-03.jpg"
+  },
+  {
+    "id": 5,
+    "slug": "dolaplar",
+    "name": "Dolaplar",
+    "shortTitle": "Dolap, Kitaplık ve Depolama",
+    "description": "Modüler kitaplıklar, çok çekmeceli şifonyerler, oturma odası konsolları ve antre ayakkabı dolapları ile düzenli depolama alanları.",
+    "image": "/images/catalog/storage-08.jpg",
+    "bannerImage": "/images/catalog/storage-06.jpg"
+  },
+  {
+    "id": 6,
+    "slug": "aydinlatma",
+    "name": "Aydınlatma",
+    "shortTitle": "Lambalar ve Sarkıtlar",
+    "description": "Okuma köşeleri için yönlendirilebilir lambaderler, yemek masası üstü sarkıt avizeler ve çalışma masası lambaları.",
+    "image": "/images/catalog/lamp-01.jpg",
+    "bannerImage": "/images/catalog/lamp-08.jpg"
+  },
+  {
+    "id": 7,
+    "slug": "ev-dekorasyonu",
+    "name": "Ev Dekorasyonu",
+    "shortTitle": "Vazo, Ayna, Halı ve Çerçeveler",
+    "description": "Duvar çerçeve setleri, seramik vazolar, dokuma halılar, dekoratif yastıklar ve aynalarla odalarınıza kişisel bir dokunuş katın.",
+    "image": "/images/catalog/decor-10.jpg",
+    "bannerImage": "/images/catalog/decor-01.jpg"
+  },
+  {
+    "id": 8,
+    "slug": "mutfak-urunleri",
+    "name": "Mutfak Ürünleri",
+    "shortTitle": "Sofra ve Pişirme Gereçleri",
+    "description": "Mat taş seramik yemek takımları, kahve kupaları, döküm tencere ve tavalar ile günlük mutfak hazırlığını kolaylaştıran gereçler.",
+    "image": "/images/catalog/kitchen-13.jpg",
+    "bannerImage": "/images/catalog/kitchen-04.jpg"
+  }
+]

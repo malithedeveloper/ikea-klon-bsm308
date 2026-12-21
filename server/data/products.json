@@ -1,0 +1,3012 @@
+[
+  {
+    "id": 101,
+    "slug": "ektorp-uclu-kanepe-zumrut-yesil",
+    "sku": "104.725.11",
+    "series": "EKTORP",
+    "subtitle": "3'lü kanepe, zümrüt yeşil",
+    "name": "EKTORP 3'lü Kanepe",
+    "description": "Yüksek esnekliğe sahip sünger ve polyester elyaf dolgulu oturma minderleri vücudunuza uyum sağlar ve kalktığınızda formunu hızla geri kazanır. Çıkarılabilir kumaş kılıfı makinede yıkanabilir.",
+    "price": 24999,
+    "originalPrice": 28999,
+    "categoryId": 1,
+    "images": [
+      "/images/catalog/sofa-01.jpg",
+      "/images/catalog/decor-11.jpg",
+      "/images/catalog/sofa-04.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Yeşil",
+        "hex": "#2E5A4C"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "dimensions": {
+      "width": 218,
+      "depth": 88,
+      "height": 88,
+      "unit": "cm",
+      "weightKg": 62
+    },
+    "stock": 14,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": false,
+    "material": "Masif kayın iskelet, yüksek yoğunluklu poliüretan sünger, %100 pamuklu dokuma kılıf",
+    "careInstructions": "Çıkarılabilir kılıf 40 derecede makinede yıkanabilir. Çamaşır suyu kullanmayın."
+  },
+  {
+    "id": 102,
+    "slug": "strandmon-tekli-berjer-hardal-sari",
+    "sku": "204.354.22",
+    "series": "STRANDMON",
+    "subtitle": "tekli berjer, hardal sarı",
+    "name": "STRANDMON Tekli Berjer",
+    "description": "Yüksek sırt desteği sayesinde boyun ve omuz bölgesini kavrayan klasik İskandinav berjer. Okuma köşeleri ve oturma odası yan oturumları için dengeli oturma açısı sunar.",
+    "price": 11499,
+    "originalPrice": null,
+    "categoryId": 1,
+    "images": [
+      "/images/catalog/sofa-02.jpg",
+      "/images/catalog/decor-12.jpg",
+      "/images/catalog/sofa-05.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Sarı",
+        "hex": "#E2B12B"
+      },
+      {
+        "name": "Yeşil",
+        "hex": "#2E5A4C"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 82,
+      "depth": 96,
+      "height": 101,
+      "unit": "cm",
+      "weightKg": 28
+    },
+    "stock": 9,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": true,
+    "material": "Masif ahşap ayaklar, dayanıklı dokuma polyester kumaş",
+    "careInstructions": "Elektrik süpürgesi ile düzenli toz alın, lekeleri nemli bezle silin."
+  },
+  {
+    "id": 103,
+    "slug": "kivik-uclu-kanepe-acik-gri",
+    "sku": "304.889.14",
+    "series": "KIVIK",
+    "subtitle": "3'lü kanepe, açık gri",
+    "name": "KIVIK 3'lü Kanepe",
+    "description": "Geniş kolçakları ve derin oturma minderiyle uzun oturumlarda rahatlık sağlar. Çift katmanlı yay ve sünger yapısı oturma yüzeyinin dengeli kalmasına yardımcı olur.",
+    "price": 27999,
+    "originalPrice": null,
+    "categoryId": 1,
+    "images": [
+      "/images/catalog/sofa-04.jpg",
+      "/images/catalog/storage-12.jpg",
+      "/images/catalog/sofa-06.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 228,
+      "depth": 95,
+      "height": 83,
+      "unit": "cm",
+      "weightKg": 68
+    },
+    "stock": 7,
+    "rating": 4.7,
+    "featured": true,
+    "isNew": false,
+    "material": "Paket yay çekirdek, kontraplak gövde, çıkarılabilir dokuma kumaş",
+    "careInstructions": "Kılıfı çıkarıp ters çevirerek 40 derecede yıkayın."
+  },
+  {
+    "id": 104,
+    "slug": "friheten-uzanma-koltuklu-kose-kanepe-koyu-gri",
+    "sku": "404.316.09",
+    "series": "FRIHETEN",
+    "subtitle": "uzanma koltuklu köşe kanepe, koyu gri",
+    "name": "FRIHETEN Köşe Kanepe",
+    "description": "Altındaki çekmece mekanizması sayesinde kolayca çift kişilik yatağa dönüşür. Uzanma bölümü altındaki geniş sandık yorgan ve yastık depolamak için uygundur.",
+    "price": 34999,
+    "originalPrice": 39499,
+    "categoryId": 1,
+    "images": [
+      "/images/catalog/sofa-11.jpg",
+      "/images/catalog/storage-13.jpg",
+      "/images/catalog/sofa-04.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "dimensions": {
+      "width": 230,
+      "depth": 151,
+      "height": 66,
+      "unit": "cm",
+      "weightKg": 96
+    },
+    "stock": 4,
+    "rating": 4.6,
+    "featured": true,
+    "isNew": false,
+    "material": "Masif çam ve sunta kasa, %100 geri dönüştürülmüş polyester kumaş",
+    "careInstructions": "Döşeme temizleyici köpük ve yumuşak fırça ile silerek temizleyin."
+  },
+  {
+    "id": 105,
+    "slug": "landskrona-uclu-kanepe-taba-kahverengi",
+    "sku": "504.129.38",
+    "series": "LANDSKRONA",
+    "subtitle": "3'lü kanepe, taba kahverengi",
+    "name": "LANDSKRONA 3'lü Kanepe",
+    "description": "Yumuşak dokulu kaplaması ve masif meşe ayaklarıyla zamansız bir salon kanepesi. Temas yüzeyleri günlük kullanıma dayanıklıdır ve kolayca silinir.",
+    "price": 38999,
+    "originalPrice": null,
+    "categoryId": 1,
+    "images": [
+      "/images/catalog/sofa-12.jpg",
+      "/images/catalog/storage-11.jpg",
+      "/images/catalog/decor-11.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Kahverengi",
+        "hex": "#7A5238"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "dimensions": {
+      "width": 204,
+      "depth": 89,
+      "height": 78,
+      "unit": "cm",
+      "weightKg": 58
+    },
+    "stock": 6,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": true,
+    "material": "Masif meşe ayaklar, dayanıklı suni deri ve kumaş sırt kaplaması",
+    "careInstructions": "Hafif nemli mikrofiber bezle silin, doğrudan güneş ışığından koruyun."
+  },
+  {
+    "id": 106,
+    "slug": "klippan-ikili-kanepe-sari",
+    "sku": "604.221.45",
+    "series": "KLIPPAN",
+    "subtitle": "2'li kanepe, güneş sarısı",
+    "name": "KLIPPAN 2'li Kanepe",
+    "description": "Kompakt boyutlarıyla küçük oturma odaları, genç odaları ve çalışma alanları için pratik bir ikili kanepe. Çıkarılabilir kılıfı farklı renklerle değiştirilebilir.",
+    "price": 13999,
+    "originalPrice": 15999,
+    "categoryId": 1,
+    "images": [
+      "/images/catalog/sofa-10.jpg",
+      "/images/catalog/sofa-14.jpg",
+      "/images/catalog/sofa-02.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Sarı",
+        "hex": "#E2B12B"
+      },
+      {
+        "name": "Turuncu",
+        "hex": "#C5562E"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 180,
+      "depth": 88,
+      "height": 66,
+      "unit": "cm",
+      "weightKg": 44
+    },
+    "stock": 18,
+    "rating": 4.5,
+    "featured": false,
+    "isNew": false,
+    "material": "Çelik yaylı oturum, masif çam iskelet, pamuk karışımlı kılıf",
+    "careInstructions": "Kılıf 40 derecede makinede yıkanabilir ve orta ısıda ütülenebilir."
+  },
+  {
+    "id": 107,
+    "slug": "soderhamn-ikili-kanepe-kiremit-turuncu",
+    "sku": "704.901.18",
+    "series": "SÖDERHAMN",
+    "subtitle": "2'li kanepe, kiremit turuncu",
+    "name": "SÖDERHAMN 2'li Kanepe",
+    "description": "Alçak ve derin oturum profili ile rahat bir dinlenme deneyimi sunar. Hareketli sırt minderleri dilediğiniz açıda destek almanızı sağlar.",
+    "price": 19499,
+    "originalPrice": null,
+    "categoryId": 1,
+    "images": [
+      "/images/catalog/sofa-14.jpg",
+      "/images/catalog/sofa-13.jpg",
+      "/images/catalog/storage-11.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Turuncu",
+        "hex": "#C5562E"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      }
+    ],
+    "dimensions": {
+      "width": 186,
+      "depth": 99,
+      "height": 83,
+      "unit": "cm",
+      "weightKg": 49
+    },
+    "stock": 0,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Elastik dokuma taban, yüksek yoğunluklu sünger, pamuk polyester kumaş",
+    "careInstructions": "Çıkarılabilir kılıfı 30 derecede hassas programda yıkayın."
+  },
+  {
+    "id": 108,
+    "slug": "vedbo-dinlenme-koltugu-ada-cayi-yesil",
+    "sku": "804.614.03",
+    "series": "VEDBO",
+    "subtitle": "tekli koltuk, adaçayı yeşil",
+    "name": "VEDBO Tekli Koltuk",
+    "description": "Yumuşak kıvrımlı gövdesiyle hem salonlarda hem yatak odası köşelerinde ferah bir oturma alanı oluşturur. Minimal ayak yapısı zemin temizliğini kolaylaştırır.",
+    "price": 9799,
+    "originalPrice": null,
+    "categoryId": 1,
+    "images": [
+      "/images/catalog/sofa-05.jpg",
+      "/images/catalog/sofa-06.jpg",
+      "/images/catalog/sofa-13.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Yeşil",
+        "hex": "#2E5A4C"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "dimensions": {
+      "width": 73,
+      "depth": 65,
+      "height": 75,
+      "unit": "cm",
+      "weightKg": 19
+    },
+    "stock": 11,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "Kalıplı yüksek esnek sünger, huş ağacı ayaklar",
+    "careInstructions": "Nemli bezle silin ve yumuşak kuru bezle kurulayın."
+  },
+  {
+    "id": 201,
+    "slug": "morbylanga-yemek-masasi-mese-kaplama",
+    "sku": "102.937.66",
+    "series": "MÖRBYLÅNGA",
+    "subtitle": "yemek masası, meşe kaplama, 220x100 cm",
+    "name": "MÖRBYLÅNGA Yemek Masası",
+    "description": "6 ila 8 kişinin rahatça oturabileceği masif meşe üst katmanlı geniş yemek masası. Doğal damar dokusu her masaya kendine özgü bir görünüm verir.",
+    "price": 22499,
+    "originalPrice": 25999,
+    "categoryId": 2,
+    "images": [
+      "/images/catalog/table-02.jpg",
+      "/images/catalog/table-11.jpg",
+      "/images/catalog/table-03.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Kahverengi",
+        "hex": "#7A5238"
+      }
+    ],
+    "dimensions": {
+      "width": 220,
+      "depth": 100,
+      "height": 74,
+      "unit": "cm",
+      "weightKg": 64
+    },
+    "stock": 8,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": false,
+    "material": "Kalın masif meşe üst kaplama, sert yağlı yüzey koruması",
+    "careInstructions": "Nemli bezle silip kurulayın, yılda bir kez ahşap bakım yağı uygulayın."
+  },
+  {
+    "id": 202,
+    "slug": "lisabo-yemek-masasi-beyaz-disbudak",
+    "sku": "204.164.99",
+    "series": "LISABO",
+    "subtitle": "yemek masası, beyaz ve dişbudak, 140x78 cm",
+    "name": "LISABO Yemek Masası",
+    "description": "Aletsiz geçmeli ayak tasarımı sayesinde birkaç dakikada kurulur. Açık tonlu mat yüzeyi çizilmelere karşı vernikle korunmuştur.",
+    "price": 8499,
+    "originalPrice": null,
+    "categoryId": 2,
+    "images": [
+      "/images/catalog/table-03.jpg",
+      "/images/catalog/table-02.jpg",
+      "/images/catalog/bed-08.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      }
+    ],
+    "dimensions": {
+      "width": 140,
+      "depth": 78,
+      "height": 74,
+      "unit": "cm",
+      "weightKg": 26
+    },
+    "stock": 21,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": false,
+    "material": "Dişbudak kaplama tabla, masif huş ayaklar, mat akrilik vernik",
+    "careInstructions": "Hafif sabunlu suyla ıslatılmış bezle silin ve kurulayın."
+  },
+  {
+    "id": 203,
+    "slug": "lagkapten-calisma-masasi-dogal-cam",
+    "sku": "304.608.15",
+    "series": "LAGKAPTEN",
+    "subtitle": "çalışma masası, doğal çam, 140x60 cm",
+    "name": "LAGKAPTEN Çalışma Masası",
+    "description": "Geniş masa tablası dizüstü bilgisayar, monitör ve not defterleri için düzenli bir çalışma alanı sunar. Önceden açılmış vida yuvaları montajı hızlandırır.",
+    "price": 4799,
+    "originalPrice": 5499,
+    "categoryId": 2,
+    "images": [
+      "/images/catalog/table-04.jpg",
+      "/images/catalog/table-12.jpg",
+      "/images/catalog/table-01.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 140,
+      "depth": 60,
+      "height": 73,
+      "unit": "cm",
+      "weightKg": 18
+    },
+    "stock": 29,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "Masif çam tabla, toz boyalı çelik ayaklar",
+    "careInstructions": "Kuru veya hafif nemli bezle temizleyin."
+  },
+  {
+    "id": 204,
+    "slug": "mittzon-sehpa-ayaklı-calisma-masasi-beyaz-mese",
+    "sku": "405.280.12",
+    "series": "MITTZON",
+    "subtitle": "sehpa ayaklı çalışma masası, beyaz ve açık meşe",
+    "name": "MITTZON Çalışma Masası",
+    "description": "İskandinav sehpa ayakları ile sağlam duruş ve geniş alt raf depolaması bir arada. Ev ofisleri ve öğrenci çalışma odaları için idealdir.",
+    "price": 6299,
+    "originalPrice": null,
+    "categoryId": 2,
+    "images": [
+      "/images/catalog/table-12.jpg",
+      "/images/catalog/table-04.jpg",
+      "/images/catalog/table-07.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 150,
+      "depth": 70,
+      "height": 75,
+      "unit": "cm",
+      "weightKg": 24
+    },
+    "stock": 15,
+    "rating": 4.7,
+    "featured": true,
+    "isNew": true,
+    "material": "Melamin kaplı sunta tabla, masif kayın sehpa ayaklar",
+    "careInstructions": "Yumuşak nemli bezle silin, bağlantı vidalarını 6 ayda bir kontrol edin."
+  },
+  {
+    "id": 205,
+    "slug": "lack-orta-sehpa-mese-siyah",
+    "sku": "504.499.04",
+    "series": "LACK",
+    "subtitle": "orta sehpa, meşe ve siyah metal, 90x55 cm",
+    "name": "LACK Orta Sehpa",
+    "description": "Hafif yapısı sayesinde salonda kolayca taşınabilir. Alt raf bölümü dergi, kumanda ve kitapları göz önünde ama düzenli tutar.",
+    "price": 2399,
+    "originalPrice": null,
+    "categoryId": 2,
+    "images": [
+      "/images/catalog/sofa-08.jpg",
+      "/images/catalog/storage-12.jpg",
+      "/images/catalog/sofa-04.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 90,
+      "depth": 55,
+      "height": 45,
+      "unit": "cm",
+      "weightKg": 11
+    },
+    "stock": 34,
+    "rating": 4.5,
+    "featured": false,
+    "isNew": false,
+    "material": "Meşe desenli tabla, elektrostatik boyalı çelik çerçeve",
+    "careInstructions": "Nemli bezle silin, sıcak içecekler için bardak altlığı kullanın."
+  },
+  {
+    "id": 206,
+    "slug": "ekedalen-uzatilabilir-yemek-masasi-dogal-mese",
+    "sku": "603.408.07",
+    "series": "EKEDALEN",
+    "subtitle": "uzatılabilir yemek masası, doğal meşe, 180/240 cm",
+    "name": "EKEDALEN Uzatılabilir Masa",
+    "description": "Tek kişi tarafından kolayca açılabilen gizli orta kanat ile misafir geldiğinde 8 kişilik sofraya dönüşür. Açıldığında bacaklar köşede kaldığı için sandalye yerleşimini daraltmaz.",
+    "price": 17999,
+    "originalPrice": 19999,
+    "categoryId": 2,
+    "images": [
+      "/images/catalog/table-11.jpg",
+      "/images/catalog/table-02.jpg",
+      "/images/catalog/table-13.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Kahverengi",
+        "hex": "#7A5238"
+      }
+    ],
+    "dimensions": {
+      "width": 180,
+      "depth": 90,
+      "height": 75,
+      "unit": "cm",
+      "weightKg": 52
+    },
+    "stock": 5,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Dişbudak kaplama, masif huş ayaklar",
+    "careInstructions": "Sıvı dökülmelerini hemen kurulayın, aşındırıcı temizleyici kullanmayın."
+  },
+  {
+    "id": 207,
+    "slug": "alex-ofis-calisma-masasi-ceviz",
+    "sku": "704.735.51",
+    "series": "ALEX",
+    "subtitle": "yönetici çalışma masası, koyu ceviz, 160x75 cm",
+    "name": "ALEX Ofis Masası",
+    "description": "Arka kısmındaki kablo kanalı adaptör ve şarj kablolarını gizli tutar. Geniş derinliği çift ekranlı çalışma kurulumlarına olanak tanır.",
+    "price": 10999,
+    "originalPrice": null,
+    "categoryId": 2,
+    "images": [
+      "/images/catalog/table-07.jpg",
+      "/images/catalog/table-12.jpg",
+      "/images/catalog/table-04.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Kahverengi",
+        "hex": "#7A5238"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 160,
+      "depth": 75,
+      "height": 76,
+      "unit": "cm",
+      "weightKg": 34
+    },
+    "stock": 3,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Ceviz kaplama MDF, pirinç görünümlü çelik ayaklar",
+    "careInstructions": "Kuru mikrofiber bezle toz alın."
+  },
+  {
+    "id": 208,
+    "slug": "hemnes-komodin-koyu-kahverengi",
+    "sku": "802.004.53",
+    "series": "HEMNES",
+    "subtitle": "iki çekmeceli komodin, koyu kahverengi, 46x35 cm",
+    "name": "HEMNES Komodin",
+    "description": "Masif çamdan üretilmiş iki derin çekmeceli yatak başı komodini. Stoperli çekmece rayları açılırken çekmecenin yerinden çıkmasını önler.",
+    "price": 3899,
+    "originalPrice": null,
+    "categoryId": 2,
+    "images": [
+      "/images/catalog/table-08.jpg",
+      "/images/catalog/bed-05.jpg",
+      "/images/catalog/bed-03.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Kahverengi",
+        "hex": "#7A5238"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 46,
+      "depth": 35,
+      "height": 70,
+      "unit": "cm",
+      "weightKg": 14
+    },
+    "stock": 16,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Masif çam, renkli koruyucu akrilik cila",
+    "careInstructions": "Nemli bezle silin, kuru bezle parlatın."
+  },
+  {
+    "id": 301,
+    "slug": "odger-yemek-sandalyesi-antrasit-mese",
+    "sku": "104.573.13",
+    "series": "ODGER",
+    "subtitle": "yemek sandalyesi, siyah ve meşe ayaklı",
+    "name": "ODGER Yemek Sandalyesi",
+    "description": "Kase formundaki ergonomik oturma kabuğu uzun akşam yemeklerinde sırtı destekler. Ahşap ve geri dönüştürülmüş polimer karışımı gövdesi hafif ama sağlamdır.",
+    "price": 2999,
+    "originalPrice": 3499,
+    "categoryId": 3,
+    "images": [
+      "/images/catalog/chair-05.jpg",
+      "/images/catalog/chair-08.jpg",
+      "/images/catalog/table-03.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "dimensions": {
+      "width": 45,
+      "depth": 51,
+      "height": 81,
+      "unit": "cm",
+      "weightKg": 5.2
+    },
+    "stock": 42,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": false,
+    "material": "Ahşap kompozit oturma gövdesi, masif meşe ayaklar",
+    "careInstructions": "Hafif deterjanlı nemli bezle silin."
+  },
+  {
+    "id": 302,
+    "slug": "markus-ergonomik-calisma-sandalyesi-acik-gri",
+    "sku": "202.611.51",
+    "series": "MARKUS",
+    "subtitle": "ergonomik ofis sandalyesi, gri file sırtlı",
+    "name": "MARKUS Çalışma Sandalyesi",
+    "description": "Nefes alan file sırtlık, ayarlanabilir başlık ve entegre bel desteği ile uzun saatler bilgisayar başında çalışanlar için tasarlanmıştır. Emniyetli tekerlekler kalktığınızda kilitlenir.",
+    "price": 7999,
+    "originalPrice": null,
+    "categoryId": 3,
+    "images": [
+      "/images/catalog/chair-04.jpg",
+      "/images/catalog/table-12.jpg",
+      "/images/catalog/chair-09.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 62,
+      "depth": 60,
+      "height": 129,
+      "unit": "cm",
+      "weightKg": 21
+    },
+    "stock": 12,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": false,
+    "material": "Alüminyum yıldız ayak, nefes alan polyester file, yüksek yoğunluklu sünger",
+    "careInstructions": "Elektrik süpürgesi ile temizleyin, metal aksamı nemli bezle silin."
+  },
+  {
+    "id": 303,
+    "slug": "karljan-dosemeli-yemek-sandalyesi-gri-mese",
+    "sku": "304.439.02",
+    "series": "KARLJAN",
+    "subtitle": "döşemeli sandalye, gri kumaş ve meşe ayak",
+    "name": "KARLJAN Döşemeli Sandalye",
+    "description": "Kavisli yüksek sırtlığı ve yumuşak dokuma kaplamasıyla yemek masasında koltuk konforu sağlar. Doğal meşe ayakları sıcak bir görünüm sunar.",
+    "price": 3699,
+    "originalPrice": null,
+    "categoryId": 3,
+    "images": [
+      "/images/catalog/chair-08.jpg",
+      "/images/catalog/chair-09.jpg",
+      "/images/catalog/table-02.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      }
+    ],
+    "dimensions": {
+      "width": 49,
+      "depth": 55,
+      "height": 84,
+      "unit": "cm",
+      "weightKg": 6.8
+    },
+    "stock": 24,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Masif meşe ayaklar, dokuma polyester döşeme",
+    "careInstructions": "Lekeleri nemli bez ve nötr sabunla nazikçe temizleyin."
+  },
+  {
+    "id": 304,
+    "slug": "poang-egimli-dinlenme-sandalyesi-beyaz-hus",
+    "sku": "401.746.12",
+    "series": "POÄNG",
+    "subtitle": "dinlenme sandalyesi, beyaz minder ve huş gövde",
+    "name": "POÄNG Dinlenme Sandalyesi",
+    "description": "Katmanlı bükülmüş huş ağacı çerçevesi esnek yaylanma hareketi sunarak bel üzerindeki baskıyı azaltır. Oturma odasında kitap okuma ve dinlenme köşeleri için uygundur.",
+    "price": 5499,
+    "originalPrice": 6199,
+    "categoryId": 3,
+    "images": [
+      "/images/catalog/chair-07.jpg",
+      "/images/catalog/sofa-06.jpg",
+      "/images/catalog/decor-11.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 68,
+      "depth": 82,
+      "height": 86,
+      "unit": "cm",
+      "weightKg": 10.5
+    },
+    "stock": 13,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": false,
+    "material": "Katmanlı huş kaplama gövde, çıkarılabilir minder",
+    "careInstructions": "Ahşap çerçeveyi nemli bezle silin."
+  },
+  {
+    "id": 305,
+    "slug": "ingolf-bar-taburesi-beyaz-ahsap",
+    "sku": "502.178.26",
+    "series": "INGOLF",
+    "subtitle": "yüksek tabure, beyaz cilalı ahşap, 63 cm",
+    "name": "INGOLF Yüksek Tabure",
+    "description": "Mutfak adaları ve yüksek tezgahlar için dengeli ayak dayama destekli masif ahşap tabure. Sade çizgisi hem modern hem klasik mutfaklara uyum sağlar.",
+    "price": 1899,
+    "originalPrice": null,
+    "categoryId": 3,
+    "images": [
+      "/images/catalog/chair-01.jpg",
+      "/images/catalog/table-03.jpg",
+      "/images/catalog/chair-06.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 40,
+      "depth": 40,
+      "height": 63,
+      "unit": "cm",
+      "weightKg": 4.8
+    },
+    "stock": 27,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "Masif çam ağacı, su bazlı mat beyaz cila",
+    "careInstructions": "Hafif nemli bezle silin ve kurulayın."
+  },
+  {
+    "id": 306,
+    "slug": "bergmund-doner-sandalye-acik-bej",
+    "sku": "605.112.41",
+    "series": "BERGMUND",
+    "subtitle": "döner sandalye, açık bej ve masif meşe ayak",
+    "name": "BERGMUND Döner Sandalye",
+    "description": "360 derece dönebilen mekanizması ile hem çalışma masasında hem yemek alanında pratik kullanım sağlar. Çıkarılabilir kılıf kolay temizlik imkanı verir.",
+    "price": 4299,
+    "originalPrice": null,
+    "categoryId": 3,
+    "images": [
+      "/images/catalog/chair-09.jpg",
+      "/images/catalog/chair-08.jpg",
+      "/images/catalog/table-13.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 52,
+      "depth": 56,
+      "height": 82,
+      "unit": "cm",
+      "weightKg": 8.2
+    },
+    "stock": 9,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Masif meşe ayaklar, çelik döner mekanizma, dokuma kumaş",
+    "careInstructions": "Elektrik süpürgesi ile düzenli bakım yapın."
+  },
+  {
+    "id": 307,
+    "slug": "ekedalen-masif-ahsap-sandalye-bal-mese",
+    "sku": "703.410.22",
+    "series": "EKEDALEN",
+    "subtitle": "masif ahşap sandalye, doğal bal meşe",
+    "name": "EKEDALEN Ahşap Sandalye",
+    "description": "Geleneksel çıtalı sırt tasarımı ve tamamen masif ahşap gövdesiyle uzun yıllar sağlamlığını korur. Balkon ve mutfak masalarında rahatlıkla kullanılabilir.",
+    "price": 2499,
+    "originalPrice": null,
+    "categoryId": 3,
+    "images": [
+      "/images/catalog/chair-06.jpg",
+      "/images/catalog/table-02.jpg",
+      "/images/catalog/chair-01.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Kahverengi",
+        "hex": "#7A5238"
+      }
+    ],
+    "dimensions": {
+      "width": 45,
+      "depth": 49,
+      "height": 88,
+      "unit": "cm",
+      "weightKg": 5.9
+    },
+    "stock": 0,
+    "rating": 4.5,
+    "featured": false,
+    "isNew": false,
+    "material": "Masif kayın ve meşe, şeffaf koruyucu vernik",
+    "careInstructions": "Kuru bezle silin, doğrudan yağmurdan koruyun."
+  },
+  {
+    "id": 308,
+    "slug": "tullsta-kapitoneli-tekli-sandalye-krem",
+    "sku": "804.019.77",
+    "series": "TULLSTA",
+    "subtitle": "kapitoneli tekli sandalye, krem",
+    "name": "TULLSTA Kapitoneli Sandalye",
+    "description": "Düğme dikişli sırt detayı ve oymalı beyaz ayaklarıyla yatak odası makyaj masası veya antre köşesi için zarif bir oturma çözümü.",
+    "price": 4999,
+    "originalPrice": 5699,
+    "categoryId": 3,
+    "images": [
+      "/images/catalog/chair-02.jpg",
+      "/images/catalog/bed-04.jpg",
+      "/images/catalog/chair-07.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "dimensions": {
+      "width": 64,
+      "depth": 66,
+      "height": 80,
+      "unit": "cm",
+      "weightKg": 12.4
+    },
+    "stock": 7,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "Masif huş ayaklar, kadife dokulu pamuk karışımlı kumaş",
+    "careInstructions": "Yumuşak fırça ile toz alın, su bazlı döşeme temizleyici kullanın."
+  },
+  {
+    "id": 401,
+    "slug": "malm-cift-kisilik-karyola-dogal-mese-160x200",
+    "sku": "104.048.17",
+    "series": "MALM",
+    "subtitle": "çift kişilik karyola, doğal meşe, 160x200 cm",
+    "name": "MALM Çift Kişilik Karyola",
+    "description": "Sade yatak başlığı ve ayarlanabilir yan korkulukları sayesinde farklı kalınlıktaki yataklarla uyumlu çalışır. Yatak altı saklama kutuları için yeterli yükseklik sunar.",
+    "price": 12999,
+    "originalPrice": 14999,
+    "categoryId": 4,
+    "images": [
+      "/images/catalog/bed-01.jpg",
+      "/images/catalog/bed-05.jpg",
+      "/images/catalog/bed-06.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 176,
+      "depth": 209,
+      "height": 100,
+      "unit": "cm",
+      "weightKg": 48
+    },
+    "stock": 11,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": false,
+    "material": "Meşe kaplama sunta, galvanizli çelik orta destek kirişi",
+    "careInstructions": "Nemli bezle silin ve kurulayın."
+  },
+  {
+    "id": 402,
+    "slug": "slattum-dosemeli-karyola-antrasit-160x200",
+    "sku": "204.463.84",
+    "series": "SLATTUM",
+    "subtitle": "döşemeli karyola, koyu gri, 160x200 cm",
+    "name": "SLATTUM Döşemeli Karyola",
+    "description": "Yumuşak dolgulu kumaş yatak başlığı akşamları yatakta kitap okurken sırtınızı rahatça yaslamanızı sağlar. Lata tabanı havalandırmayı destekler.",
+    "price": 14499,
+    "originalPrice": null,
+    "categoryId": 4,
+    "images": [
+      "/images/catalog/bed-03.jpg",
+      "/images/catalog/bed-01.jpg",
+      "/images/catalog/table-08.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "dimensions": {
+      "width": 164,
+      "depth": 206,
+      "height": 85,
+      "unit": "cm",
+      "weightKg": 42
+    },
+    "stock": 9,
+    "rating": 4.7,
+    "featured": true,
+    "isNew": true,
+    "material": "Çelik çerçeve, poliüretan sünger, dokuma polyester döşeme",
+    "careInstructions": "Elektrik süpürgesi ile düzenli olarak toz alın."
+  },
+  {
+    "id": 403,
+    "slug": "idanas-kapitoneli-bazali-karyola-krem-180x200",
+    "sku": "304.889.62",
+    "series": "IDANÄS",
+    "subtitle": "kapitoneli karyola, krem, 180x200 cm",
+    "name": "IDANÄS Kapitoneli Karyola",
+    "description": "Klasik kapitone düğmeli yüksek başlık ve geniş çift kişilik uyku alanı sunar. Sağlam ahşap ayakları uzun ömürlü taşıma kapasitesi sağlar.",
+    "price": 23999,
+    "originalPrice": 26999,
+    "categoryId": 4,
+    "images": [
+      "/images/catalog/bed-04.jpg",
+      "/images/catalog/bed-07.jpg",
+      "/images/catalog/bed-01.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 190,
+      "depth": 218,
+      "height": 121,
+      "unit": "cm",
+      "weightKg": 68
+    },
+    "stock": 5,
+    "rating": 4.9,
+    "featured": false,
+    "isNew": false,
+    "material": "Masif huş ayaklar, yumuşak kadife dokulu döşeme",
+    "careInstructions": "Kumaş koruyucu sprey ile leke tutuşunu azaltabilirsiniz."
+  },
+  {
+    "id": 404,
+    "slug": "neiden-tek-kisilik-karyola-dogal-cam-90x200",
+    "sku": "403.952.45",
+    "series": "NEIDEN",
+    "subtitle": "tek kişilik karyola, doğal çam, 90x200 cm",
+    "name": "NEIDEN Tek Kişilik Karyola",
+    "description": "İşlenmemiş masif çam ağacından üretilmiştir; dilerseniz doğal haliyle kullanabilir veya odanıza uygun renkte boyayabilirsiniz.",
+    "price": 5299,
+    "originalPrice": null,
+    "categoryId": 4,
+    "images": [
+      "/images/catalog/bed-05.jpg",
+      "/images/catalog/bed-06.jpg",
+      "/images/catalog/table-08.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 94,
+      "depth": 205,
+      "height": 65,
+      "unit": "cm",
+      "weightKg": 21
+    },
+    "stock": 19,
+    "rating": 4.5,
+    "featured": false,
+    "isNew": false,
+    "material": "İşlenmemiş masif çam ağacı",
+    "careInstructions": "Kuru bezle silin, lekeler ince zımpara ile giderilebilir."
+  },
+  {
+    "id": 405,
+    "slug": "songesand-cift-kisilik-karyola-beyaz-160x200",
+    "sku": "503.725.56",
+    "series": "SONGESAND",
+    "subtitle": "karyola çerçevesi, beyaz, 160x200 cm",
+    "name": "SONGESAND Karyola",
+    "description": "Aydınlık İskandinav yatak odaları için temiz hatlı beyaz karyola. Yüksek ayak ucu yatağın örtüsünün kaymasını engeller.",
+    "price": 11299,
+    "originalPrice": null,
+    "categoryId": 4,
+    "images": [
+      "/images/catalog/bed-06.jpg",
+      "/images/catalog/bed-01.jpg",
+      "/images/catalog/bed-05.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Kahverengi",
+        "hex": "#7A5238"
+      }
+    ],
+    "dimensions": {
+      "width": 173,
+      "depth": 207,
+      "height": 95,
+      "unit": "cm",
+      "weightKg": 44
+    },
+    "stock": 14,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "Melamin folyo kaplı MDF ve sunta, çelik orta destek",
+    "careInstructions": "Hafif deterjanlı bezle silin ve kurulayın."
+  },
+  {
+    "id": 406,
+    "slug": "hauga-kadife-baslikli-karyola-terakota-160x200",
+    "sku": "605.311.20",
+    "series": "HAUGA",
+    "subtitle": "döşemeli karyola, kiremit, 160x200 cm",
+    "name": "HAUGA Döşemeli Karyola",
+    "description": "Sıcak tonlu dokuma kapitone başlığı ile yatak odasına yumuşak bir odak noktası kazandırır. Altına iki adet tekerlekli saklama kutusu sığar.",
+    "price": 18499,
+    "originalPrice": 20999,
+    "categoryId": 4,
+    "images": [
+      "/images/catalog/bed-07.jpg",
+      "/images/catalog/bed-04.jpg",
+      "/images/catalog/bed-01.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Turuncu",
+        "hex": "#C5562E"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 172,
+      "depth": 211,
+      "height": 110,
+      "unit": "cm",
+      "weightKg": 54
+    },
+    "stock": 6,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": true,
+    "material": "Masif ahşap çerçeve, yumuşak kadife döşeme",
+    "careInstructions": "Döşeme fırçasıyla düzenli bakım yapın."
+  },
+  {
+    "id": 407,
+    "slug": "valevag-paket-yayli-yatak-orta-sert-160x200",
+    "sku": "704.507.28",
+    "series": "VALEVÅG",
+    "subtitle": "paket yaylı yatak, orta sert, 160x200 cm",
+    "name": "VALEVÅG Paket Yaylı Yatak",
+    "description": "Beş konfor bölgesine ayrılmış bağımsız paket yaylar omuz ve kalça basıncını dengeler. Rulo paketli teslimat sayesinde dar merdivenlerden kolay taşınır.",
+    "price": 13499,
+    "originalPrice": null,
+    "categoryId": 4,
+    "images": [
+      "/images/catalog/bed-03.jpg",
+      "/images/catalog/bed-06.jpg",
+      "/images/catalog/bed-04.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      }
+    ],
+    "dimensions": {
+      "width": 160,
+      "depth": 200,
+      "height": 24,
+      "unit": "cm",
+      "weightKg": 35
+    },
+    "stock": 22,
+    "rating": 4.9,
+    "featured": false,
+    "isNew": false,
+    "material": "Bağımsız çelik paket yaylar, nefes alan kapitone pamuklu yüzey",
+    "careInstructions": "Yatak koruyucu alez ile kullanın, üç ayda bir baş-ayak yönünü çevirin."
+  },
+  {
+    "id": 408,
+    "slug": "brimnes-cekmeceli-karyola-beyaz-140x200",
+    "sku": "802.287.05",
+    "series": "BRIMNES",
+    "subtitle": "dört çekmeceli karyola, beyaz, 140x200 cm",
+    "name": "BRIMNES Çekmeceli Karyola",
+    "description": "Yatak altındaki dört geniş çekmece ekstra gardırop alanı sağlar. Küçük yatak odalarında metrekareden maksimum verim almak için tasarlanmıştır.",
+    "price": 15999,
+    "originalPrice": null,
+    "categoryId": 4,
+    "images": [
+      "/images/catalog/bed-05.jpg",
+      "/images/catalog/bed-03.jpg",
+      "/images/catalog/storage-08.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 146,
+      "depth": 206,
+      "height": 47,
+      "unit": "cm",
+      "weightKg": 64
+    },
+    "stock": 2,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": false,
+    "material": "Akrilik boyalı sunta, sessiz açılan tekerlekli çekmeceler",
+    "careInstructions": "Nemli bezle silin, kuru bezle kurulayın."
+  },
+  {
+    "id": 501,
+    "slug": "hemnes-sekiz-cekmeceli-sifonyer-beyaz",
+    "sku": "102.392.80",
+    "series": "HEMNES",
+    "subtitle": "8 çekmeceli şifonyer, beyaz vernikli, 160x96 cm",
+    "name": "HEMNES 8 Çekmeceli Şifonyer",
+    "description": "Masif çamdan üretilen sekiz çekmeceli geniş şifonyer. Üstteki küçük çekmeceler aksesuarlar, alttaki derin çekmeceler kazak ve nevresimler için düzenli alan sunar.",
+    "price": 14999,
+    "originalPrice": 16999,
+    "categoryId": 5,
+    "images": [
+      "/images/catalog/storage-08.jpg",
+      "/images/catalog/storage-06.jpg",
+      "/images/catalog/storage-05.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Kahverengi",
+        "hex": "#7A5238"
+      }
+    ],
+    "dimensions": {
+      "width": 160,
+      "depth": 50,
+      "height": 96,
+      "unit": "cm",
+      "weightKg": 58
+    },
+    "stock": 10,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": false,
+    "material": "Masif çam ağacı, su bazlı beyaz boya, metal kulplar",
+    "careInstructions": "Devrilme güvenliği için kutudaki aparatla duvara sabitleyin."
+  },
+  {
+    "id": 502,
+    "slug": "billy-moduler-kitaplik-kombinasyonu-beyaz",
+    "sku": "204.019.31",
+    "series": "BILLY",
+    "subtitle": "kitaplık kombinasyonu, beyaz, 240x28x202 cm",
+    "name": "BILLY Kitaplık Kombinasyonu",
+    "description": "Ayarlanabilir rafları sayesinde ciltli büyük kitaplardan küçük aksesuarlara kadar her ihtiyaca göre yeniden düzenlenebilir. Dar derinliği dar koridorlarda bile yer kaplamaz.",
+    "price": 9499,
+    "originalPrice": null,
+    "categoryId": 5,
+    "images": [
+      "/images/catalog/storage-06.jpg",
+      "/images/catalog/storage-09.jpg",
+      "/images/catalog/table-07.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 240,
+      "depth": 28,
+      "height": 202,
+      "unit": "cm",
+      "weightKg": 74
+    },
+    "stock": 16,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": false,
+    "material": "Kağıt folyo kaplı sunta, ayarlanabilir metal raf pimleri",
+    "careInstructions": "Duvar tipinize uygun dübel ile duvara sabitleyin. Nemli bezle silin."
+  },
+  {
+    "id": 503,
+    "slug": "besta-ahsap-konsol-dolap-dogal-mese",
+    "sku": "304.740.62",
+    "series": "BESTÅ",
+    "subtitle": "kapaklı konsol dolap, doğal meşe, 120x42x74 cm",
+    "name": "BESTÅ Konsol Dolap",
+    "description": "Açık raf bölmeleri ve kapalı dolap ünitesini bir araya getirir. Oturma odasında TV ünitesi veya yemek odasında servis konsolu olarak kullanılabilir.",
+    "price": 8799,
+    "originalPrice": 9999,
+    "categoryId": 5,
+    "images": [
+      "/images/catalog/storage-05.jpg",
+      "/images/catalog/decor-10.jpg",
+      "/images/catalog/storage-01.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 120,
+      "depth": 42,
+      "height": 74,
+      "unit": "cm",
+      "weightKg": 32
+    },
+    "stock": 12,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": true,
+    "material": "Meşe kaplama gövde, yavaş kapanan menteşeli kapak",
+    "careInstructions": "Hafif nemli bezle silin, kuru bezle kurulayın."
+  },
+  {
+    "id": 504,
+    "slug": "trones-duvar-tipi-ayakkabi-dolabi-acik-mese",
+    "sku": "404.922.14",
+    "series": "TRONES",
+    "subtitle": "duvar tipi çok amaçlı dolap, açık meşe, 60x24x140 cm",
+    "name": "TRONES Duvar Dolabı",
+    "description": "Sığ derinliği ile dar antrelerde zemin alanını boş bırakır. Ayakkabı, şal ve günlük aksesuarları düzenli şekilde saklar.",
+    "price": 5899,
+    "originalPrice": null,
+    "categoryId": 5,
+    "images": [
+      "/images/catalog/storage-01.jpg",
+      "/images/catalog/storage-05.jpg",
+      "/images/catalog/storage-09.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 60,
+      "depth": 24,
+      "height": 140,
+      "unit": "cm",
+      "weightKg": 24
+    },
+    "stock": 15,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "Meşe desenli melamin sunta, gizli duvar askı rayı",
+    "careInstructions": "Duvara sağlam şekilde monte edin, nemli bezle silin."
+  },
+  {
+    "id": 505,
+    "slug": "kallax-duvar-raf-unitesi-beyaz",
+    "sku": "502.758.85",
+    "series": "KALLAX",
+    "subtitle": "duvar raf ünitesi, beyaz, 77x39x147 cm",
+    "name": "KALLAX Raf Ünitesi",
+    "description": "Niş alanlar ve çalışma köşeleri için çok amaçlı raf düzeni. Kutular ve sepetlerle kişiselleştirilerek hem açık hem kapalı depolama sağlar.",
+    "price": 3999,
+    "originalPrice": null,
+    "categoryId": 5,
+    "images": [
+      "/images/catalog/storage-09.jpg",
+      "/images/catalog/storage-06.jpg",
+      "/images/catalog/storage-08.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      }
+    ],
+    "dimensions": {
+      "width": 77,
+      "depth": 39,
+      "height": 147,
+      "unit": "cm",
+      "weightKg": 28
+    },
+    "stock": 25,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Akrilik boyalı petek dolgulu panel",
+    "careInstructions": "Nemli bezle silin ve kurulayın."
+  },
+  {
+    "id": 506,
+    "slug": "stockholm-salon-konsolu-ceviz-kaplama",
+    "sku": "604.908.33",
+    "series": "STOCKHOLM",
+    "subtitle": "salon konsolu, sıcak meşe, 160x40x81 cm",
+    "name": "STOCKHOLM Salon Konsolu",
+    "description": "Yüksek ayakları sayesinde altını süpürmek kolaydır. Geniş üst yüzeyi ayna, lamba ve seramik aksesuarlar için sergileme alanı oluşturur.",
+    "price": 16499,
+    "originalPrice": null,
+    "categoryId": 5,
+    "images": [
+      "/images/catalog/decor-10.jpg",
+      "/images/catalog/storage-05.jpg",
+      "/images/catalog/storage-11.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Kahverengi",
+        "hex": "#7A5238"
+      }
+    ],
+    "dimensions": {
+      "width": 160,
+      "depth": 40,
+      "height": 81,
+      "unit": "cm",
+      "weightKg": 46
+    },
+    "stock": 4,
+    "rating": 4.9,
+    "featured": false,
+    "isNew": true,
+    "material": "Masif meşe ayaklar, ceviz/meşe kaplama gövde",
+    "careInstructions": "Yumuşak kuru bezle toz alın, sıcak nesneleri doğrudan koymayın."
+  },
+  {
+    "id": 507,
+    "slug": "pax-iki-kapakli-gardirop-beyaz",
+    "sku": "705.012.78",
+    "series": "PAX",
+    "subtitle": "gardırop sistemi, beyaz, 150x58x236 cm",
+    "name": "PAX Gardırop Sistemi",
+    "description": "Askı borusu, iç raflar ve tel sepetlerle kıyafetlerinizi mevsime göre ayırmanızı kolaylaştırır. Yavaş kapanan menteşeler sessiz kullanım sunar.",
+    "price": 21999,
+    "originalPrice": 24499,
+    "categoryId": 5,
+    "images": [
+      "/images/catalog/storage-06.jpg",
+      "/images/catalog/storage-08.jpg",
+      "/images/catalog/bed-06.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 150,
+      "depth": 58,
+      "height": 236,
+      "unit": "cm",
+      "weightKg": 112
+    },
+    "stock": 6,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Melamin kaplı sunta, toz boyalı çelik askı çubuğu",
+    "careInstructions": "İki kişi ile kurulum yapın ve mutlaka duvara sabitleyin."
+  },
+  {
+    "id": 508,
+    "slug": "lommarp-vitrin-ve-kitaplik-koyu-gri",
+    "sku": "804.428.19",
+    "series": "LOMMARP",
+    "subtitle": "kitaplık dolap, koyu gri, 96x37x199 cm",
+    "name": "LOMMARP Kitaplık Dolap",
+    "description": "Geleneksel marangozluk detaylarını modern mat koyu gri yüzeyle birleştirir. Çalışma odalarında dosya ve kitap düzeni için derin raflar içerir.",
+    "price": 13299,
+    "originalPrice": null,
+    "categoryId": 5,
+    "images": [
+      "/images/catalog/table-07.jpg",
+      "/images/catalog/storage-06.jpg",
+      "/images/catalog/storage-09.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 96,
+      "depth": 37,
+      "height": 199,
+      "unit": "cm",
+      "weightKg": 51
+    },
+    "stock": 0,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": false,
+    "material": "Boyalı MDF ve masif çam kenar profilleri",
+    "careInstructions": "Hafif nemli bezle silin ve kurulayın."
+  },
+  {
+    "id": 601,
+    "slug": "hektar-ayakta-okuma-lambaderi-koyu-gri",
+    "sku": "102.165.46",
+    "series": "HEKTAR",
+    "subtitle": "okuma lambaderi, mat koyu gri, 181 cm",
+    "name": "HEKTAR Okuma Lambaderi",
+    "description": "Endüstriyel metal abajur başlığı yukarı ve aşağı ayarlanarak ışığı doğrudan kitabınıza veya çalışma yüzeyine yönlendirir.",
+    "price": 2799,
+    "originalPrice": 3299,
+    "categoryId": 6,
+    "images": [
+      "/images/catalog/lamp-01.jpg",
+      "/images/catalog/lamp-03.jpg",
+      "/images/catalog/lamp-09.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 32,
+      "depth": 32,
+      "height": 181,
+      "unit": "cm",
+      "weightKg": 6.4
+    },
+    "stock": 23,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": false,
+    "material": "Toz boyalı çelik gövde, alüminyum abajur, E27 duy",
+    "careInstructions": "Fişi çekerek kuru toz bezi ile silin. LED E27 ampul ayrıca satılır."
+  },
+  {
+    "id": 602,
+    "slug": "foto-sarkit-lamba-mat-beyaz-38-cm",
+    "sku": "203.907.01",
+    "series": "FOTO",
+    "subtitle": "sarkıt lamba, mat beyaz, 38 cm",
+    "name": "FOTO Sarkıt Lamba",
+    "description": "Yemek masası ve mutfak tezgahı üzerinde göz almayan, odaklanmış aşağı yönlü aydınlatma sağlar. Kablo uzunluğu tavan yüksekliğine göre ayarlanabilir.",
+    "price": 1299,
+    "originalPrice": null,
+    "categoryId": 6,
+    "images": [
+      "/images/catalog/lamp-02.jpg",
+      "/images/catalog/lamp-07.jpg",
+      "/images/catalog/lamp-09.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 38,
+      "depth": 38,
+      "height": 26,
+      "unit": "cm",
+      "weightKg": 1.3
+    },
+    "stock": 38,
+    "rating": 4.7,
+    "featured": true,
+    "isNew": false,
+    "material": "Alüminyum abajur, beyaz mat lake kaplama, 1.6 m tekstil kablo",
+    "careInstructions": "Yumuşak toz fırçasıyla temizleyin."
+  },
+  {
+    "id": 603,
+    "slug": "nymane-pirinc-uclu-sarkit-avize",
+    "sku": "305.018.44",
+    "series": "NYMÅNE",
+    "subtitle": "çoklu sarkıt avize, fırçalanmış pirinç",
+    "name": "NYMÅNE Pirinç Sarkıt Avize",
+    "description": "Farklı yüksekliklerde konumlanan sıcak pirinç başlıklar yemek masası ve oturma alanında derinlikli ambiyans ışığı oluşturur.",
+    "price": 4699,
+    "originalPrice": 5299,
+    "categoryId": 6,
+    "images": [
+      "/images/catalog/lamp-08.jpg",
+      "/images/catalog/lamp-07.jpg",
+      "/images/catalog/table-13.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Sarı",
+        "hex": "#E2B12B"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 45,
+      "depth": 45,
+      "height": 120,
+      "unit": "cm",
+      "weightKg": 3.8
+    },
+    "stock": 9,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": true,
+    "material": "Fırçalanmış pirinç kaplı çelik, kumaş kaplı kablolar",
+    "careInstructions": "Kuru mikrofiber bezle parlatın."
+  },
+  {
+    "id": 604,
+    "slug": "lersta-minimalist-lambader-siyah",
+    "sku": "401.109.03",
+    "series": "LERSTA",
+    "subtitle": "lambader, siyah, 155 cm",
+    "name": "LERSTA Lambader",
+    "description": "İnce gövdesi sayesinde koltuk arkasına veya dar köşelere kolayca yerleşir. Ayarlanabilir başlığı odaklanmış okuma ışığı verir.",
+    "price": 1799,
+    "originalPrice": null,
+    "categoryId": 6,
+    "images": [
+      "/images/catalog/lamp-03.jpg",
+      "/images/catalog/lamp-01.jpg",
+      "/images/catalog/sofa-11.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 25,
+      "depth": 25,
+      "height": 155,
+      "unit": "cm",
+      "weightKg": 3.4
+    },
+    "stock": 31,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "Anodize alüminyum gövde, ağırlıklı çelik taban",
+    "careInstructions": "Kuru bezle silin."
+  },
+  {
+    "id": 605,
+    "slug": "ranarp-calisma-masasi-lambasi-krem",
+    "sku": "502.313.18",
+    "series": "RANARP",
+    "subtitle": "masa lambası, krem beyaz, 42 cm",
+    "name": "RANARP Masa Lambası",
+    "description": "Çalışma masasında ve başucu komodininde sıcak odaklı ışık verir. Dengeli ağırlıklı tabanı kolay devrilmez.",
+    "price": 1599,
+    "originalPrice": null,
+    "categoryId": 6,
+    "images": [
+      "/images/catalog/lamp-10.jpg",
+      "/images/catalog/table-01.jpg",
+      "/images/catalog/table-04.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 17,
+      "depth": 22,
+      "height": 42,
+      "unit": "cm",
+      "weightKg": 2.1
+    },
+    "stock": 17,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Toz boyalı çelik, tekstil kablo, açma kapama anahtarı",
+    "careInstructions": "Kuru bezle toz alın, maksimum 11W LED ampul kullanın."
+  },
+  {
+    "id": 606,
+    "slug": "simrishamn-cam-kure-avize-seffaf",
+    "sku": "604.580.92",
+    "series": "SIMRISHAMN",
+    "subtitle": "cam küre sarkıt avize, şeffaf cam",
+    "name": "SIMRISHAMN Cam Avize",
+    "description": "Çoklu şeffaf cam küreler ışığı tüm odaya yumuşak biçimde dağıtır. Yüksek tavanlı salon ve antreler için ferah bir odak noktası oluşturur.",
+    "price": 6499,
+    "originalPrice": null,
+    "categoryId": 6,
+    "images": [
+      "/images/catalog/lamp-06.jpg",
+      "/images/catalog/lamp-08.jpg",
+      "/images/catalog/table-13.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 48,
+      "depth": 48,
+      "height": 110,
+      "unit": "cm",
+      "weightKg": 5.6
+    },
+    "stock": 3,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Üfleme şeffaf cam küreler, krom kaplı çelik tavan rozeti",
+    "careInstructions": "Cam yüzeyleri cam temizleyici ile hafifçe silin."
+  },
+  {
+    "id": 607,
+    "slug": "hektar-endustriyel-sarkit-lamba-gri-47-cm",
+    "sku": "702.152.04",
+    "series": "HEKTAR",
+    "subtitle": "geniş sarkıt lamba, mat gri, 47 cm",
+    "name": "HEKTAR Geniş Sarkıt Lamba",
+    "description": "Eski fabrika lambalarından esinlenen geniş kubbe abajur, büyük yemek masalarını tek başına homojen şekilde aydınlatır.",
+    "price": 2299,
+    "originalPrice": 2699,
+    "categoryId": 6,
+    "images": [
+      "/images/catalog/lamp-09.jpg",
+      "/images/catalog/lamp-02.jpg",
+      "/images/catalog/lamp-07.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 47,
+      "depth": 47,
+      "height": 34,
+      "unit": "cm",
+      "weightKg": 2.9
+    },
+    "stock": 14,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Çelik gövde, epoksi toz kaplama",
+    "careInstructions": "Kuru bezle silin."
+  },
+  {
+    "id": 608,
+    "slug": "skurup-yemek-masasi-sarkit-beyaz",
+    "sku": "804.071.15",
+    "series": "SKURUP",
+    "subtitle": "sarkıt lamba, beyaz, 38 cm",
+    "name": "SKURUP Sarkıt Lamba",
+    "description": "Sade metal gövdesi yemek masaları ve çalışma adaları üzerinde net bir ışık havuzu oluşturur. Yüksekliği kolayca ayarlanabilir.",
+    "price": 1449,
+    "originalPrice": null,
+    "categoryId": 6,
+    "images": [
+      "/images/catalog/lamp-07.jpg",
+      "/images/catalog/lamp-02.jpg",
+      "/images/catalog/table-03.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 38,
+      "depth": 38,
+      "height": 29,
+      "unit": "cm",
+      "weightKg": 1.6
+    },
+    "stock": 20,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "Çelik abajur, mat fırın boya",
+    "careInstructions": "Toz bezi ile temizleyin."
+  },
+  {
+    "id": 701,
+    "slug": "ribba-galeri-cerceve-seti-8-li-siyah-beyaz",
+    "sku": "103.784.55",
+    "series": "RIBBA",
+    "subtitle": "8'li duvar çerçeve seti, siyah ve beyaz",
+    "name": "RIBBA Duvar Çerçeve Seti",
+    "description": "Paspartu dahil sekiz farklı boyutta çerçeveden oluşan galeri duvarı seti. Kırılmaya dayanıklı şeffaf ön koruma hafiflik ve güvenli asım sağlar.",
+    "price": 1899,
+    "originalPrice": 2199,
+    "categoryId": 7,
+    "images": [
+      "/images/catalog/decor-01.jpg",
+      "/images/catalog/decor-11.jpg",
+      "/images/catalog/decor-12.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      }
+    ],
+    "dimensions": {
+      "width": 50,
+      "depth": 4,
+      "height": 70,
+      "unit": "cm",
+      "weightKg": 3.2
+    },
+    "stock": 26,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": false,
+    "material": "Folyo kaplı MDF çerçeve, polistiren şeffaf ön cam",
+    "careInstructions": "Kuru bezle silin."
+  },
+  {
+    "id": 702,
+    "slug": "nissedal-yuvarlak-duvar-aynasi-siyah-80-cm",
+    "sku": "204.710.12",
+    "series": "NISSEDAL",
+    "subtitle": "yuvarlak duvar aynası, siyah çerçeve, 80 cm",
+    "name": "NISSEDAL Yuvarlak Ayna",
+    "description": "İnce metal çerçeveli yuvarlak ayna koridor ve oturma odalarına derinlik ve doğal ışık yansıması kazandırır. Güvenlik filmi kırılma halinde dağılmayı azaltır.",
+    "price": 2499,
+    "originalPrice": null,
+    "categoryId": 7,
+    "images": [
+      "/images/catalog/decor-10.jpg",
+      "/images/catalog/decor-11.jpg",
+      "/images/catalog/storage-05.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      },
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 80,
+      "depth": 3,
+      "height": 80,
+      "unit": "cm",
+      "weightKg": 6.2
+    },
+    "stock": 14,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": true,
+    "material": "Kurşunsuz ayna camı, toz boyalı alüminyum çerçeve",
+    "careInstructions": "Cam temizleyici ve yumuşak bezle silin."
+  },
+  {
+    "id": 703,
+    "slug": "gradvis-uclu-mat-seramik-vazo-seti-gri",
+    "sku": "304.185.64",
+    "series": "GRADVIS",
+    "subtitle": "3'lü seramik vazo seti, mat taş gri",
+    "name": "GRADVIS Seramik Vazo Seti",
+    "description": "Üç farklı yükseklikte mat sırlı taş seramik vazo. Kuru dallarla veya tek başına raf ve konsol üzerinde sade bir düzen oluşturur.",
+    "price": 949,
+    "originalPrice": null,
+    "categoryId": 7,
+    "images": [
+      "/images/catalog/kitchen-12.jpg",
+      "/images/catalog/decor-08.jpg",
+      "/images/catalog/decor-05.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "dimensions": {
+      "width": 12,
+      "depth": 12,
+      "height": 26,
+      "unit": "cm",
+      "weightKg": 1.8
+    },
+    "stock": 32,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Mat sırlı taş seramik",
+    "careInstructions": "Nemli bezle silin, içi ılık suyla durulanabilir."
+  },
+  {
+    "id": 704,
+    "slug": "persisk-dokuma-salon-halisi-bordo-200x300",
+    "sku": "404.928.71",
+    "series": "PERSISK",
+    "subtitle": "dokuma halı, geleneksel desen bordo, 200x300 cm",
+    "name": "PERSISK Dokuma Halı",
+    "description": "Sık dokuma yüzeyi yoğun ayak trafiğine karşı dayanıklıdır ve sesi yumuşatır. Altına kaydırmaz halı pedi ile birlikte kullanılması önerilir.",
+    "price": 7499,
+    "originalPrice": 8499,
+    "categoryId": 7,
+    "images": [
+      "/images/catalog/decor-06.jpg",
+      "/images/catalog/decor-10.jpg",
+      "/images/catalog/storage-11.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Kırmızı",
+        "hex": "#A62B2B"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Mavi",
+        "hex": "#2B567D"
+      }
+    ],
+    "dimensions": {
+      "width": 200,
+      "depth": 300,
+      "height": 1,
+      "unit": "cm",
+      "weightKg": 12.5
+    },
+    "stock": 7,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "%100 yün hav, pamuk çözgü taban",
+    "careInstructions": "Döner fırçasız başlıkla düzenli süpürün, profesyonel halı yıkama önerilir."
+  },
+  {
+    "id": 705,
+    "slug": "sanela-pamuklu-kirlent-yastik-beyaz-50x50",
+    "sku": "503.701.62",
+    "series": "SANELA",
+    "subtitle": "dekoratif kırlent, beyaz, 50x50 cm",
+    "name": "SANELA Dekoratif Kırlent",
+    "description": "Gizli fermuarlı çıkarılabilir kılıfı ve dolgun iç yastığı ile kanepe ve yatak üzerinde ekstra sırt desteği sağlar.",
+    "price": 449,
+    "originalPrice": null,
+    "categoryId": 7,
+    "images": [
+      "/images/catalog/decor-02.jpg",
+      "/images/catalog/sofa-10.jpg",
+      "/images/catalog/bed-06.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Sarı",
+        "hex": "#E2B12B"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "dimensions": {
+      "width": 50,
+      "depth": 14,
+      "height": 50,
+      "unit": "cm",
+      "weightKg": 0.6
+    },
+    "stock": 55,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "%100 pamuk kılıf, geri dönüştürülmüş polyester elyaf dolgu",
+    "careInstructions": "Kılıfı 40 derecede makinede yıkayın."
+  },
+  {
+    "id": 706,
+    "slug": "fejka-saksili-sukulent-dekoratif-bitki",
+    "sku": "604.339.42",
+    "series": "FEJKA",
+    "subtitle": "seramik saksılı sukulent, nane yeşili, 18 cm",
+    "name": "FEJKA Saksılı Bitki",
+    "description": "Sulama veya doğrudan güneş ışığı gerektirmeyen, gerçekçi dokulu yapay sukulent ve mat seramik saksı seti. Çalışma masası ve banyo rafları için uygundur.",
+    "price": 329,
+    "originalPrice": null,
+    "categoryId": 7,
+    "images": [
+      "/images/catalog/decor-04.jpg",
+      "/images/catalog/table-01.jpg",
+      "/images/catalog/decor-08.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Yeşil",
+        "hex": "#2E5A4C"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 12,
+      "depth": 12,
+      "height": 18,
+      "unit": "cm",
+      "weightKg": 0.5
+    },
+    "stock": 48,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": false,
+    "material": "Polietilen yaprak, mat sırlı seramik saksı",
+    "careInstructions": "Kuru bezle toz alın."
+  },
+  {
+    "id": 707,
+    "slug": "pugg-ahsap-duvar-saati-dogal-mese-32-cm",
+    "sku": "703.919.04",
+    "series": "PUGG",
+    "subtitle": "sessiz duvar saati, doğal meşe, 32 cm",
+    "name": "PUGG Duvar Saati",
+    "description": "Akıcı saniye mekanizması sayesinde tik tak sesi çıkarmaz; yatak odası ve çalışma alanları için sessiz bir tercih sunar.",
+    "price": 799,
+    "originalPrice": null,
+    "categoryId": 7,
+    "images": [
+      "/images/catalog/table-01.jpg",
+      "/images/catalog/decor-01.jpg",
+      "/images/catalog/table-04.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 32,
+      "depth": 5,
+      "height": 32,
+      "unit": "cm",
+      "weightKg": 0.9
+    },
+    "stock": 19,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Masif meşe çerçeve, sessiz kuvars mekanizma",
+    "careInstructions": "1 adet AA pil ile çalışır (pil ayrıca satılır)."
+  },
+  {
+    "id": 708,
+    "slug": "berakna-seffaf-cam-cicek-vazosu-24-cm",
+    "sku": "804.062.88",
+    "series": "BERÄKNA",
+    "subtitle": "cam vazo, şeffaf, 24 cm",
+    "name": "BERÄKNA Cam Vazo",
+    "description": "Ağız üfleme tekniğiyle üretilen zarif cam vazo, uzun saplı taze çiçekleri dik tutan dar ağız formuna sahiptir.",
+    "price": 399,
+    "originalPrice": 499,
+    "categoryId": 7,
+    "images": [
+      "/images/catalog/decor-08.jpg",
+      "/images/catalog/decor-05.jpg",
+      "/images/catalog/kitchen-12.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      }
+    ],
+    "dimensions": {
+      "width": 10,
+      "depth": 10,
+      "height": 24,
+      "unit": "cm",
+      "weightKg": 0.7
+    },
+    "stock": 0,
+    "rating": 4.5,
+    "featured": false,
+    "isNew": false,
+    "material": "Ağız üfleme kurşunsuz şeffaf cam",
+    "careInstructions": "Elde ılık suyla yıkayın."
+  },
+  {
+    "id": 801,
+    "slug": "fargklar-18-parca-yemek-takimi-mat-gri-mavi",
+    "sku": "104.781.89",
+    "series": "FÄRGKLAR",
+    "subtitle": "18 parça yemek takımı, mat taş seramik",
+    "name": "FÄRGKLAR 18 Parça Yemek Takımı",
+    "description": "6 servis tabağı, 6 tatlı tabağı ve 6 çorba kasesinden oluşan günlük ve davet sofralarına uyumlu mat sırlı taş seramik set.",
+    "price": 2499,
+    "originalPrice": 2899,
+    "categoryId": 8,
+    "images": [
+      "/images/catalog/kitchen-13.jpg",
+      "/images/catalog/kitchen-04.jpg",
+      "/images/catalog/kitchen-05.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Mavi",
+        "hex": "#2B567D"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      }
+    ],
+    "dimensions": {
+      "width": 26,
+      "depth": 26,
+      "height": 20,
+      "unit": "cm",
+      "weightKg": 8.4
+    },
+    "stock": 21,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": false,
+    "material": "Taş seramik, mat reaktif sır kaplama",
+    "careInstructions": "Bulaşık makinesinde ve mikrodalgada güvenle kullanılabilir."
+  },
+  {
+    "id": 802,
+    "slug": "dinera-servis-tabagi-ve-ahsap-kase-seti-krem",
+    "sku": "204.239.56",
+    "series": "DINERA",
+    "subtitle": "servis tabağı ve ahşap kase seti, mat krem",
+    "name": "DINERA Servis Seti",
+    "description": "Yükseltilmiş kenarlı geniş mat krem servis tabağı ve iki adet masif akasya sos kasesi ile kahvaltı ve akşam sunumlarını tamamlar.",
+    "price": 849,
+    "originalPrice": null,
+    "categoryId": 8,
+    "images": [
+      "/images/catalog/kitchen-04.jpg",
+      "/images/catalog/kitchen-05.jpg",
+      "/images/catalog/kitchen-13.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      },
+      {
+        "name": "Meşe",
+        "hex": "#B78F64"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 28,
+      "depth": 28,
+      "height": 6,
+      "unit": "cm",
+      "weightKg": 1.4
+    },
+    "stock": 30,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Taş seramik tabak, yağlanmış masif akasya kaseler",
+    "careInstructions": "Seramik parça bulaşık makinesinde, ahşap kaseler elde yıkanmalıdır."
+  },
+  {
+    "id": 803,
+    "slug": "ikea-365-tas-seramik-kupa-ve-kase-seti",
+    "sku": "304.991.02",
+    "series": "IKEA 365+",
+    "subtitle": "4 parça kupa ve kase seti, doğal benekli",
+    "name": "IKEA 365+ Kupa ve Kase Seti",
+    "description": "Fırınlanmış feldspat porselen darbelere karşı dayanıklıdır ve içeceklerin ısısını daha uzun süre korur.",
+    "price": 699,
+    "originalPrice": null,
+    "categoryId": 8,
+    "images": [
+      "/images/catalog/kitchen-02.jpg",
+      "/images/catalog/kitchen-14.jpg",
+      "/images/catalog/kitchen-03.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      },
+      {
+        "name": "Bej",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      }
+    ],
+    "dimensions": {
+      "width": 12,
+      "depth": 12,
+      "height": 11,
+      "unit": "cm",
+      "weightKg": 1.1
+    },
+    "stock": 36,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": false,
+    "material": "Feldspat porselen, doğal dokulu alt şerit",
+    "careInstructions": "Mikrodalga ve bulaşık makinesi için uygundur."
+  },
+  {
+    "id": 804,
+    "slug": "vardagen-mat-beyaz-kahve-kupasi-30-cl",
+    "sku": "402.883.14",
+    "series": "VARDAGEN",
+    "subtitle": "kahve kupası ve ahşap altlık, beyaz, 30 cl",
+    "name": "VARDAGEN Kahve Kupası",
+    "description": "Geniş kulbu rahat tutuş sağlar, yanında gelen masif meşe bardak altlığı sıcak kupaların masa yüzeyinde iz bırakmasını engeller.",
+    "price": 249,
+    "originalPrice": null,
+    "categoryId": 8,
+    "images": [
+      "/images/catalog/kitchen-14.jpg",
+      "/images/catalog/kitchen-03.jpg",
+      "/images/catalog/kitchen-02.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Krem",
+        "hex": "#EDE6DA"
+      }
+    ],
+    "dimensions": {
+      "width": 9,
+      "depth": 9,
+      "height": 10,
+      "unit": "cm",
+      "weightKg": 0.35
+    },
+    "stock": 60,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Taş seramik kupa, masif meşe altlık",
+    "careInstructions": "Kupa bulaşık makinesinde yıkanabilir, ahşap altlığı nemli bezle silin."
+  },
+  {
+    "id": 805,
+    "slug": "senior-dokum-demir-tava-kirmizi-28-cm",
+    "sku": "502.328.42",
+    "series": "SENIOR",
+    "subtitle": "emaye döküm demir tava, kırmızı, 28 cm",
+    "name": "SENIOR Döküm Demir Tava",
+    "description": "Kalın döküm demir gövde ısıyı eşit dağıtır ve uzun süre muhafaza eder. İndüksiyon dahil tüm ocak tiplerinde ve fırında kullanılabilir.",
+    "price": 2199,
+    "originalPrice": 2599,
+    "categoryId": 8,
+    "images": [
+      "/images/catalog/kitchen-10.jpg",
+      "/images/catalog/kitchen-09.jpg",
+      "/images/catalog/kitchen-04.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Kırmızı",
+        "hex": "#A62B2B"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 28,
+      "depth": 28,
+      "height": 6,
+      "unit": "cm",
+      "weightKg": 3.4
+    },
+    "stock": 11,
+    "rating": 4.9,
+    "featured": false,
+    "isNew": false,
+    "material": "Emaye kaplı döküm demir",
+    "careInstructions": "Sadece elde yıkayın ve yıkama sonrası tamamen kurulayın."
+  },
+  {
+    "id": 806,
+    "slug": "koncis-paslanmaz-celik-olcu-kasik-ve-tava-seti",
+    "sku": "604.661.08",
+    "series": "KONCIS",
+    "subtitle": "paslanmaz çelik ölçü kaşığı ve sos tavası seti",
+    "name": "KONCIS Mutfak Hazırlık Seti",
+    "description": "Korozyona dayanıklı paslanmaz çelikten üretilmiş dörtlü ölçü kaşığı ve kalın tabanlı küçük sos tavası. Tariflerde hassas ölçüm sağlar.",
+    "price": 899,
+    "originalPrice": null,
+    "categoryId": 8,
+    "images": [
+      "/images/catalog/kitchen-09.jpg",
+      "/images/catalog/kitchen-10.jpg",
+      "/images/catalog/kitchen-05.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1C1C1C"
+      }
+    ],
+    "dimensions": {
+      "width": 22,
+      "depth": 18,
+      "height": 9,
+      "unit": "cm",
+      "weightKg": 1.2
+    },
+    "stock": 28,
+    "rating": 4.6,
+    "featured": false,
+    "isNew": false,
+    "material": "18/10 paslanmaz çelik",
+    "careInstructions": "Bulaşık makinesinde yıkanabilir."
+  },
+  {
+    "id": 807,
+    "slug": "oftast-gunluk-sofra-ve-catal-bicak-seti-beyaz",
+    "sku": "704.142.33",
+    "series": "OFTAST",
+    "subtitle": "sofra takımı ve keten peçete seti, beyaz",
+    "name": "OFTAST Sofra Seti",
+    "description": "Hafif ve darbelere dayanıklı temperli seramik servis tabakları, paslanmaz çatal bıçak ve yıkanabilir keten peçete ile sade günlük sofra düzeni.",
+    "price": 1199,
+    "originalPrice": null,
+    "categoryId": 8,
+    "images": [
+      "/images/catalog/kitchen-05.jpg",
+      "/images/catalog/kitchen-04.jpg",
+      "/images/catalog/kitchen-13.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      }
+    ],
+    "dimensions": {
+      "width": 27,
+      "depth": 27,
+      "height": 8,
+      "unit": "cm",
+      "weightKg": 2.3
+    },
+    "stock": 4,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Temperli seramik, paslanmaz çelik, %100 keten peçete",
+    "careInstructions": "Tabaklar ve çatal bıçaklar bulaşık makinesinde yıkanabilir."
+  },
+  {
+    "id": 808,
+    "slug": "gladelig-espresso-ve-filtre-kahve-fincani-seti",
+    "sku": "805.036.19",
+    "series": "GLADELIG",
+    "subtitle": "4'lü kahve fincanı seti, parlak beyaz, 25 cl",
+    "name": "GLADELIG Kahve Fincanı Seti",
+    "description": "Kalın cidarlı seramik yapısı filtre kahve ve latte sıcaklığını korur. İstiflenebilir formu mutfak dolaplarında yer tasarrufu sağlar.",
+    "price": 579,
+    "originalPrice": 679,
+    "categoryId": 8,
+    "images": [
+      "/images/catalog/kitchen-03.jpg",
+      "/images/catalog/kitchen-14.jpg",
+      "/images/catalog/kitchen-02.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Gri",
+        "hex": "#7D8085"
+      },
+      {
+        "name": "Mavi",
+        "hex": "#2B567D"
+      }
+    ],
+    "dimensions": {
+      "width": 8,
+      "depth": 8,
+      "height": 9,
+      "unit": "cm",
+      "weightKg": 1.1
+    },
+    "stock": 44,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Parlak sırlı taş seramik",
+    "careInstructions": "Bulaşık makinesi ve mikrodalga fırına uygundur."
+  },
+  {
+    "id": 709,
+    "slug": "cam-agaci-yesil-210-cm",
+    "sku": "005.602.10",
+    "series": "ÇAM AĞACI",
+    "subtitle": "yapay çam ağacı, yeşil, 210 cm",
+    "name": "ÇAM AĞACI 210 cm Yapay Çam Ağacı",
+    "description": "Yoğun dal yapısı ve doğal çam iğnesi dokusuyla yılbaşı süslemelerinize sıcak bir atmosfer katan 210 cm boyunda yapay çam ağacı. Katlanabilir metal ayağıyla kolayca kurulur ve saklanır.",
+    "price": 3499,
+    "originalPrice": 3999,
+    "categoryId": 7,
+    "images": [
+      "/ikea-assets/home/yilbasi-main-210.jpg",
+      "/ikea-assets/home/yilbasi-tile-180.jpg",
+      "/ikea-assets/home/yilbasi-tile-set.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Yeşil",
+        "hex": "#1E5631"
+      }
+    ],
+    "dimensions": {
+      "width": 125,
+      "depth": 125,
+      "height": 210,
+      "unit": "cm",
+      "weightKg": 8.4
+    },
+    "stock": 16,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": true,
+    "material": "Polietilen plastik, polipropilen plastik, çelik ayak",
+    "careInstructions": "Kuru bez ile tozunu alınız; sezon sonunda kendi kutusunda saklayınız."
+  },
+  {
+    "id": 710,
+    "slug": "cam-agaci-yesil-180-cm",
+    "sku": "000.056.02",
+    "series": "ÇAM AĞACI",
+    "subtitle": "çam ağacı, yeşil, 180 cm",
+    "name": "ÇAM AĞACI 180 cm Yeşil",
+    "description": "Orta boy oturma odaları için ideal 180 cm yükseklikte, sağlam tabanlı yapay yılbaşı çam ağacı.",
+    "price": 2499,
+    "originalPrice": null,
+    "categoryId": 7,
+    "images": [
+      "/ikea-assets/home/yilbasi-tile-180.jpg",
+      "/ikea-assets/home/yilbasi-main-210.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Yeşil",
+        "hex": "#1E5631"
+      }
+    ],
+    "dimensions": {
+      "width": 108,
+      "depth": 108,
+      "height": 180,
+      "unit": "cm",
+      "weightKg": 6.2
+    },
+    "stock": 22,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": true,
+    "material": "Polipropilen plastik, toz boyalı çelik ayak",
+    "careInstructions": "Kuru bez ile siliniz."
+  },
+  {
+    "id": 711,
+    "slug": "vinterfint-cok-renkli-agac-susu",
+    "sku": "405.812.19",
+    "series": "VINTERFINT",
+    "subtitle": "ağaç süsü, çok renkli, 12 adet",
+    "name": "VINTERFINT Çok Renkli Ağaç Süsü Seti",
+    "description": "Kırmızı, altın ve cam dokulu geleneksel İskandinav desenlerinden oluşan 12 parçalı yılbaşı ağaç süsü seti.",
+    "price": 499,
+    "originalPrice": 599,
+    "categoryId": 7,
+    "images": [
+      "/ikea-assets/home/yilbasi-tile-sus1.jpg",
+      "/ikea-assets/home/yilbasi-tile-sus2.jpg",
+      "/ikea-assets/home/strip-cam-agaci.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Kırmızı",
+        "hex": "#B81D24"
+      },
+      {
+        "name": "Altın",
+        "hex": "#C9A23F"
+      }
+    ],
+    "dimensions": {
+      "width": 6,
+      "depth": 6,
+      "height": 8,
+      "unit": "cm",
+      "weightKg": 0.35
+    },
+    "stock": 34,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Cam ve polistiren plastik, polyester askı ipi",
+    "careInstructions": "Kuru yumuşak bezle temizleyiniz."
+  },
+  {
+    "id": 712,
+    "slug": "yilbasi-seti-150-cm-cam-agaci-seti",
+    "sku": "795.411.08",
+    "series": "YILBAŞI SETİ",
+    "subtitle": "çok renkli, 150 cm çam ağacı ve süs seti",
+    "name": "YILBAŞI SETİ 150 cm Çam Ağacı ve Süs Seti",
+    "description": "150 cm çam ağacı, tepe süsü, ağaç süsleri ve alt örtüsü bir arada sunulan eksiksiz yılbaşı seti.",
+    "price": 1999,
+    "originalPrice": 2399,
+    "categoryId": 7,
+    "images": [
+      "/ikea-assets/home/yilbasi-tile-set.jpg",
+      "/ikea-assets/home/yilbasi-main-210.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Yeşil",
+        "hex": "#1E5631"
+      },
+      {
+        "name": "Kırmızı",
+        "hex": "#B81D24"
+      }
+    ],
+    "dimensions": {
+      "width": 95,
+      "depth": 95,
+      "height": 150,
+      "unit": "cm",
+      "weightKg": 5.1
+    },
+    "stock": 14,
+    "rating": 4.8,
+    "featured": true,
+    "isNew": true,
+    "material": "Polipropilen plastik, cam süsler, çelik taban",
+    "careInstructions": "Kuru bezle siliniz."
+  },
+  {
+    "id": 509,
+    "slug": "besta-tv-sehpasi-venge-kahverengi",
+    "sku": "294.193.58",
+    "series": "BESTÅ",
+    "subtitle": "tv sehpası, venge-kahverengi meşe kaplama, 180x42x48 cm",
+    "name": "BESTÅ TV Sehpası Venge-Kahverengi Meşe",
+    "description": "Dikey nervürlü kapak tasarımı, kablo gizleme çıkışı ve yavaş kapanan menteşeleriyle salona mimari düzen kazandıran BESTÅ TV sehpası.",
+    "price": 11999,
+    "originalPrice": 14999,
+    "categoryId": 5,
+    "images": [
+      "/ikea-assets/home/besta-main.jpg",
+      "/ikea-assets/home/besta-tile1.jpg",
+      "/ikea-assets/home/besta-tile2.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Kahverengi",
+        "hex": "#4F3728"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#F5F5F5"
+      }
+    ],
+    "dimensions": {
+      "width": 180,
+      "depth": 42,
+      "height": 48,
+      "unit": "cm",
+      "weightKg": 44
+    },
+    "stock": 11,
+    "rating": 4.9,
+    "featured": true,
+    "isNew": false,
+    "material": "Sunta, petek kağıt dolgu, meşe kaplama, şeffaf akrilik vernik",
+    "careInstructions": "Hafif nemli bezle silip kuru bezle kurulayınız."
+  },
+  {
+    "id": 510,
+    "slug": "besta-beyaz-ceviz-tv-sehpasi",
+    "sku": "694.210.44",
+    "series": "BESTÅ",
+    "subtitle": "tv sehpası ve duvar rafı, beyaz/ceviz görünüm, 180x42x192 cm",
+    "name": "BESTÅ Beyaz Ceviz Görünüm TV Kombinasyonu",
+    "description": "Alt TV ünitesi ve üst duvar dolaplarıyla kablo kalabalığını gizleyen modüler BESTÅ duvar kombinasyonu.",
+    "price": 13599,
+    "originalPrice": 16999,
+    "categoryId": 5,
+    "images": [
+      "/ikea-assets/home/besta-tile1.jpg",
+      "/ikea-assets/home/besta-tile2.jpg",
+      "/ikea-assets/home/besta-main.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Kahverengi",
+        "hex": "#6E4F3A"
+      },
+      {
+        "name": "Beyaz",
+        "hex": "#FFFFFF"
+      }
+    ],
+    "dimensions": {
+      "width": 180,
+      "depth": 42,
+      "height": 192,
+      "unit": "cm",
+      "weightKg": 58
+    },
+    "stock": 9,
+    "rating": 4.8,
+    "featured": false,
+    "isNew": false,
+    "material": "Sunta, melamin folyo, yavaş kapanan çelik menteşe",
+    "careInstructions": "Nemli bezle siliniz."
+  },
+  {
+    "id": 511,
+    "slug": "besta-ceviz-dolap-kombinasyonu",
+    "sku": "894.331.12",
+    "series": "BESTÅ",
+    "subtitle": "kapaklı konsol dolap, ceviz görünüm, 120x42x74 cm",
+    "name": "BESTÅ Ceviz Görünüm Kapaklı Dolap",
+    "description": "Ayarlanabilir iç rafları ve bas-aç kapaklarıyla yemek odası veya salon için şık saklama çözümü.",
+    "price": 9599,
+    "originalPrice": 11999,
+    "categoryId": 5,
+    "images": [
+      "/ikea-assets/home/besta-tile2.jpg",
+      "/ikea-assets/home/besta-tile3.jpg",
+      "/ikea-assets/home/besta-main.jpg"
+    ],
+    "colors": [
+      {
+        "name": "Kahverengi",
+        "hex": "#7A543E"
+      },
+      {
+        "name": "Gri",
+        "hex": "#6E7072"
+      }
+    ],
+    "dimensions": {
+      "width": 120,
+      "depth": 42,
+      "height": 74,
+      "unit": "cm",
+      "weightKg": 34
+    },
+    "stock": 13,
+    "rating": 4.7,
+    "featured": false,
+    "isNew": true,
+    "material": "Sunta, ahşap görünümlü folyo, çelik ayak",
+    "careInstructions": "Nemli bezle silip kurulayınız."
+  }
+]
